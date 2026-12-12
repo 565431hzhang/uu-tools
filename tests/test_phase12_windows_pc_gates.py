@@ -25,9 +25,9 @@ WIN_TEST_DIR = ROOT / "scratch" / "win_test"
 
 def _require_win_extract() -> Path:
     if not (WIN_EXTRACT_DIR / "GameViewer.exe").is_file() or not (WIN_EXTRACT_DIR / "GameViewerServer.exe").is_file():
-        if os.environ.get("CI"):
-            pytest.skip("extracted Windows PEs missing in CI")
-        pytest.fail(f"missing extracted Windows PEs under {WIN_EXTRACT_DIR}")
+        if os.environ.get("UU_REQUIRE_SAMPLES"):
+            pytest.fail(f"missing extracted Windows PEs under {WIN_EXTRACT_DIR}")
+        pytest.skip("local extracted Windows PEs not present")
     return WIN_EXTRACT_DIR
 
 
