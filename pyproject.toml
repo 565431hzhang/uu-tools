@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uu-tools"
+version = "0.1.0"
+description = "Cross-platform UU Remote (iOS 4.50.1 / Windows 4.50.0) protocol dissector, artifact inspector, and offline research toolkit"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "protobuf>=4.25",
+    "cryptography>=42.0",
+    "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "lief>=0.15",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "-ra -p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["scripts", "tests"]
+extend-exclude = ["tools", "scratch", "samples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]

@@ -1,0 +1,92 @@
+{
+  "version": "4.50.0",
+  "arch": "x86_64",
+  "targets": {
+    "GameViewer.exe": {
+      "must_strings": [
+        "built_in_free",
+        "user_entitlements_source result=changed source=built_in_free fallback_policy=fail_open",
+        "user_entitlement_sync_snapshot result=ready source=",
+        "screen_quality_entitlement result=allowed",
+        "/api/v1/member/entitlements"
+      ],
+      "replaces": [
+        {
+          "name": "GameViewer.entitlement_lookup.skip_server_map",
+          "rva": "0x106c251",
+          "va": "0x14106c251",
+          "old": "0f849e040000",
+          "new": "e99f04000090",
+          "sig": {
+            "byte_offset": 31,
+            "val": "488d542440e80000000040387c24480f8400000000498bcee80000000084c00f8400000000498b8ef0010000488b4108",
+            "mask": "ffffffffffff00000000ffffffffffffff00000000ffffffff00000000ffffffff00000000ffffffffffffffffffffff"
+          },
+          "note": "Bypass server-signed entitlement std::map [r14+0x1f0] in entitlement_lookup_memory (0x14106c200) and route to built_in_free fallback."
+        },
+        {
+          "name": "GameViewer.built_in_free.allow_all",
+          "rva": "0x16dd063",
+          "va": "0x1416dd063",
+          "old": "83fa177746",
+          "new": "e960010000",
+          "sig": {
+            "byte_offset": 25,
+            "val": "8945a7488b4577488945afc7454701000000c745ab0100000083fa1777464863c2488d1500000000",
+            "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000"
+          },
+          "note": "Jump straight to internal Branch 3 (0x1416dd1c8) in built_in_free rule builder so all 24 features (0..23) return allowed=1, has_constraint=0."
+        },
+        {
+          "name": "GameViewer.user_entitlement_sync_snapshot.empty_failopen",
+          "rva": "0x106ca37",
+          "va": "0x14106ca37",
+          "old": "740d",
+          "new": "eb0d",
+          "sig": {
+            "byte_offset": 25,
+            "val": "41bf0100000044897c2430488db900020000e80000000084c0740d48837f10007406450fb6f7eb0b4532f6",
+            "mask": "ffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffff"
+          },
+          "note": "Emit empty user_entitlement_sync payload when PC GameViewer controls a remote host, matching iOS 0x10000c790 fail_open."
+        }
+      ]
+    },
+    "GameViewerServer.exe": {
+      "must_strings": [
+        "built_in_free",
+        "controller_user_entitlement_lookup result=fallback source=built_in_free",
+        "file_rate_limit result=synced direction=download feature_key=file_transport",
+        "/api/v1/member/entitlements"
+      ],
+      "replaces": [
+        {
+          "name": "GameViewerServer.built_in_free.allow_all",
+          "rva": "0xaf7af3",
+          "va": "0x140af7af3",
+          "old": "83fa177746",
+          "new": "e960010000",
+          "sig": {
+            "byte_offset": 25,
+            "val": "8945a7488b4577488945afc7454701000000c745ab0100000083fa1777464863c2488d1500000000",
+            "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000"
+          },
+          "note": "Jump straight to internal Branch 3 (0x140af7c58) in host built_in_free builder so all 24 features (incl. file_transport download rate) return allowed=1, has_constraint=0."
+        },
+        {
+          "name": "GameViewerServer.controller_entitlement_lookup.force_failopen",
+          "rva": "0x440d92",
+          "va": "0x140440d92",
+          "old": "0f8599000000",
+          "new": "909090909090",
+          "sig": {
+            "byte_offset": 26,
+            "val": "4533ff44897c2434418bd0488d4c2460e80000000044387c24700f8500000000b903000000e800000000",
+            "mask": "ffffffffffffffffffffffffffffffffff00000000ffffffffffffff00000000ffffffffffff00000000"
+          },
+          "note": "Bypass controller entitlement payload inspection and fall through to allowed=1, has_constraint=0 block (0x140440e07)."
+        }
+      ]
+    }
+  }
+}

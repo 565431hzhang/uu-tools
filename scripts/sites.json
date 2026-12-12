@@ -1,0 +1,160 @@
+{
+  "version": "4.50.1",
+  "bin_member": "Payload/nrd-ios-client.app/nrd-ios-client",
+  "baddr": "0x100000000",
+  "must_strings": [
+    "MemberPermissionCenter.swift",
+    "screen_refresh_rate",
+    "screen_true_color",
+    "screen_custom_bitrate",
+    "screen_quality",
+    "Control.PictureSetting.bluray",
+    "nrd_member_permission_cache|",
+    "privacy_enhanced",
+    "relay_connection",
+    "nrd_ios_client/PrivacyScreensaverViewController.swift",
+    "nrd_ios_client/MemberPaywall.swift",
+    "checkSuperScreenMemberPermission()",
+    "downgradeSelectedPlanIfNeeded(platform:)",
+    "sendGamepadUpdateControl(model:)",
+    "https://adl.netease.com/d/g/uuremote/c/key_mouse_guide",
+    "entitlementSyncPayload()"
+  ],
+  "stub8": "20008052c0035fd6",
+  "stubs": [],
+  "do_not_patch": [],
+  "replaces": [
+    {
+      "name": "MemberPermissionCenter.checkFeature.allow_all",
+      "va": "0x1000164cc",
+      "old": "ffc301d1f65704a9f44f05a9fd7b06a9fd830191",
+      "new": "000080d2012080d20140a0f22100c0f2c0035fd6",
+      "sig": {
+        "ins_offset": 0,
+        "val": "ffc301d1f65704a9f44f05a9fd7b06a9fd830191f30301aaf40300aa0000009400000036e8030091e00313aa00000094e807403913590071",
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000fc1f00f8ffffffffffffffffff000000fcffffffffffffffff"
+      },
+      "note": "Return (0, 0x1_0200_0100) from central feature checker (isAllowed=1, badgeType=2 no VIP badge, isLimitedFree=0) covering all 34 callers."
+    },
+    {
+      "name": "MemberPermissionCenter.resolveOptionStatuses.skip_lookup",
+      "va": "0x100016130",
+      "old": "d4d5ff9740060036e00315aa",
+      "new": "1b0080d21c0080d236000014",
+      "sig": {
+        "ins_offset": 0,
+        "val": "0000009400000036e00315aae10316aa00000094000000b4fc0300aae00315aa000000941b0000907b0340f9000000b4",
+        "mask": "000000fc1f00f8ffffffffffffffffff000000fc1f0000ffffffffffffffffff000000fc1f00009fff03c0ff1f0000ff"
+      },
+      "note": "Zero x27/x28 and jump to optionsArray iteration setup (b 0x100016210), covering FPS (30/60/90/144) and quality (general/hd/bluray)."
+    },
+    {
+      "name": "MemberPermissionCenter.resolveOptionStatuses.nonempty_dict",
+      "va": "0x100016248",
+      "old": "880b40f988ffffb4",
+      "new": "280080d201000014",
+      "sig": {
+        "ins_offset": 0,
+        "val": "880b40f9080000b479627fa977024039e00319aae10318aae20317aa00000094",
+        "mask": "ffffffff1f0000ffffffffffffffffffffffffffffffffffffffffff000000fc"
+      },
+      "note": "Bypass [x28+0x10]==0 empty-dict guard since x28=0 after skip_lookup."
+    },
+    {
+      "name": "MemberPermissionCenter.resolveOptionStatuses.skip_dict_find",
+      "va": "0x100016268",
+      "old": "e00319aae10318aae20317aa",
+      "new": "ff0f00f9ff2700b904000014",
+      "sig": {
+        "ins_offset": 0,
+        "val": "e00319aae10318aae20317aaf4031caa0000009401000036",
+        "mask": "ffffffffffffffffffffffffffffffff000000fc1f00f8ff"
+      },
+      "note": "Zero [sp+0x18] and [sp+0x24] and skip Dictionary.find on nil x28."
+    },
+    {
+      "name": "MemberPermissionCenter.resolveOptionStatuses.force_allowed",
+      "va": "0x100016280",
+      "old": "881f40f90811008b090140f9e90f00f909214039",
+      "new": "3a0080524800805220008052e80302290e000014",
+      "sig": {
+        "ins_offset": 0,
+        "val": "881f40f90811008b090140f9e90f00f909214039e92700b91a254039e00319aae10318aae20317aae3031baa00000094",
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000fc"
+      },
+      "note": "Set w26=1, badgeType=2 (no VIP badge), isAllowed=1, and jump to result dictionary insertion at 0x1000162c8."
+    },
+    {
+      "name": "FileTransferRateLimiter.unlimited",
+      "va": "0x100231934",
+      "old": "ff8301d1f44f04a9fd7b05a9",
+      "new": "000080d221008052c0035fd6",
+      "sig": {
+        "ins_offset": 0,
+        "val": "ff8301d1f44f04a9fd7b05a9fd4301910800009008010091080140f9936a68f8e00313aa000000940800009008010091080140f9946a6838",
+        "mask": "ffffffffffffffffffffffffffffffff1f00009fff03c0ffffffffffffffffffffffffff000000fc1f00009fff03c0ffffffffffffffffff"
+      },
+      "note": "Return (0, 1) (UNLIMITED rate tuple) from FileTransferRateLimiter config."
+    },
+    {
+      "name": "MemberPermissionCenter.exportEntitlementPayload.empty_failopen",
+      "va": "0x10000c790",
+      "old": "a0020191",
+      "new": "5c000014",
+      "sig": {
+        "ins_offset": 0,
+        "val": "a0020191a1c304d122048052030080d200000094b402019100000094f50300aafa0301aaa0c304d100000094345740f9a84301d1190110f8",
+        "mask": "ffffffffffffffffffffffffffffffff000000fcffffffff000000fcffffffffffffffffffffffff000000fcffffffffffffffffffffffff"
+      },
+      "note": "After releasing x20, jump to 0x10000c900 returning empty JSON + timestamp so Windows GameViewerServer falls back to fail_open built_in_free."
+    },
+    {
+      "name": "PaidFeatureBadgeView.makeBadge.none",
+      "va": "0x100025550",
+      "old": "ffc306d1e923146d",
+      "new": "000080d2c0035fd6",
+      "sig": {
+        "ins_offset": 0,
+        "val": "ffc306d1e923146dfc6f15a9fa6716a9f85f17a9f65718a9f44f19a9fd7b1aa9fd830691281c70921f8140f101000054",
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f0000ff"
+      },
+      "note": "Return nil from PaidFeatureBadgeView builder (1 caller 0x100293e84) so switch rows show no VIP badge."
+    },
+    {
+      "name": "MemberScreensaverEntitlement.presetStatus",
+      "va": "0x100025bc4",
+      "old": "f85fbca9f65701a9",
+      "new": "00008052c0035fd6",
+      "sig": {
+        "ins_offset": 0,
+        "val": "f85fbca9f65701a9f44f02a9fd7b03a9fdc30091f30303aa560040f9160000b4f40301aaf50300aa57000091e0067fa9f88641381f0015eb200054fa00000054",
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffff03c0ff1f0000ffffffffffffffffffff03c0ffffffffffffffffffffffffffffffffff1f0000ff"
+      },
+      "note": "Return 0 (free/allowed) from preset entitlement lookup (4 callers 0x1006ca524/0x1006ca750/0x1006d02a4/0x1006df284) to unlock preset screensavers, hide badges via 0x1006d2a9c, and stop VM downgrade."
+    },
+    {
+      "name": "MemberScreensaverEntitlement.customStatusZero",
+      "va": "0x1000261a4",
+      "old": "0121152a",
+      "new": "01008052",
+      "sig": {
+        "ins_offset": 0,
+        "val": "0121152ae00313aabf0301d1fd7b44a9f44f43a9f65742a9f85f41a9fa67c5a8c0035fd600000090000000910100009021000091000000940000001400000090",
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f00009fff03c0ff1f00009fff03c0ff000000fc000000fc1f00009f"
+      },
+      "note": "Clear presetStatus & allowCustomStatus in MemberScreensaverEntitlement epilogue (mov w1, #0 preserves Rd=w1) so custom screensaver upload (0x1006caaf8) and upload cell badge (0x1006cf3b0) see free status 0."
+    },
+    {
+      "name": "FileTransferViewModel.isSpeedLimited",
+      "va": "0x100231cf8",
+      "old": "ff8301d1f44f04a9",
+      "new": "00008052c0035fd6",
+      "sig": {
+        "ins_offset": 0,
+        "val": "ff8301d1f44f04a9fd7b05a9fd43019108000090080140f91f0500b10100005408000090140140f9000000941f1c0072010000540000009400000036e8030091",
+        "mask": "ffffffffffffffffffffffffffffffff1f00009fff03c0ffffffffff1f0000ff1f00009fff03c0ff000000fcffffffff1f0000ff000000fc1f00f8ffffffffff"
+      },
+      "note": "Return 0 (not speed-limited) from FileTransferViewModel speed-limit UI check (3 callers 0x100a120bc/0x100a12460/0x100a12580) to hide the VIP speed-limit banner and collapse its reserved height."
+    }
+  ]
+}

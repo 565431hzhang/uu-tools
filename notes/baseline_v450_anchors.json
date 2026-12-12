@@ -1,0 +1,2873 @@
+{
+  "schema_version": 1,
+  "ios": {
+    "present": true,
+    "components": {
+      "nrd-ios-client": {
+        "size": 46957792,
+        "sha256": "1fa50abc0c671ec6ce43024e65b5d65d424896d3e110685d4afedef59cd32418",
+        "cryptid": 0,
+        "text_size": 33813376
+      },
+      "Frameworks/StreamerCore.framework/StreamerCore": {
+        "size": 35520,
+        "sha256": "aa5dcfcb0b5183317d2ef5cade3b08a4c5391cc89246de0c385b656d10a3951c",
+        "cryptid": 0,
+        "text_size": 0
+      },
+      "Frameworks/NGUFoundation.framework/NGUFoundation": {
+        "size": 2370064,
+        "sha256": "891baf7326e72219b573581ff2801f1935d7a080071edd6ebcd3243a83965c6a",
+        "cryptid": 0,
+        "text_size": 1487660
+      },
+      "Frameworks/NGPush.framework/NGPush": {
+        "size": 2624112,
+        "sha256": "58d2808660c4d36e26e115e12f3315563926559ccd2e1becd48365e94e0b8970",
+        "cryptid": 0,
+        "text_size": 1611732
+      },
+      "Frameworks/PurchaseKit.framework/PurchaseKit": {
+        "size": 910768,
+        "sha256": "c1ea1dd2313e144610a788bfa8287e9661de02e47391738d5b7d30a56c3ed75a",
+        "cryptid": 0,
+        "text_size": 496604
+      }
+    },
+    "invariants": {
+      "streamer_version": "streamer/V5.1.3",
+      "webrtc_build": "5405.1.39",
+      "rsfec_210b_table_sha256": null,
+      "soac_gzip_wbits31_present": true,
+      "ngpush_version": "sdk_version_ngpush_3.9.1",
+      "niepush_14cmd_jump_table_present": true
+    },
+    "gv_pb": {
+      "message_count": 178,
+      "enum_count": 51,
+      "messages": {
+        "ActionKeyToggle": {
+          "1": "key_type",
+          "2": "toggle"
+        },
+        "ActiveWindowChange": {
+          "1": "win_info"
+        },
+        "CaptureChange": {
+          "1": "capture_type",
+          "2": "type_value",
+          "3": "desc"
+        },
+        "CaptureConfig": {
+          "1": "client",
+          "2": "fps",
+          "3": "frame_quality",
+          "4": "cursor_capture",
+          "5": "screen_id",
+          "6": "resolution_width",
+          "7": "resolution_height",
+          "8": "config_flag"
+        },
+        "CaptureConfigResponse": {
+          "1": "request_seq",
+          "2": "config_flag",
+          "3": "err_code",
+          "4": "error_message"
+        },
+        "CaptureParams": {
+          "1": "fps",
+          "2": "video_quality",
+          "3": "cursor_capture",
+          "4": "choose_resolution_type",
+          "5": "local_resolution",
+          "6": "choose_resolution",
+          "7": "chroma_format",
+          "8": "max_custom_bitrate",
+          "9": "enable_hdr",
+          "10": "auto_frame_quality",
+          "11": "fpsCount"
+        },
+        "CaptureSettingRequest": {
+          "1": "fps",
+          "2": "frame_quality",
+          "3": "cursor_capture",
+          "4": "screen_id",
+          "5": "resolution_width",
+          "6": "resolution_height",
+          "7": "chorma_format",
+          "8": "max_custom_bitrate",
+          "9": "dpi_scale",
+          "10": "resolution_type",
+          "11": "enable_hdr",
+          "12": "auto_frame_quality",
+          "13": "codec_type",
+          "14": "max_scale_width",
+          "15": "max_scale_height",
+          "16": "resolution_pixel_width",
+          "17": "resolution_pixel_height",
+          "18": "fpsCount"
+        },
+        "CaptureSettingResponse": {
+          "1": "errors"
+        },
+        "CaptureSettingSync": {
+          "1": "fps",
+          "2": "frame_quality",
+          "3": "chroma_format",
+          "4": "max_custom_bitrate",
+          "5": "resolution_width",
+          "6": "resolution_height",
+          "7": "resolution_type",
+          "8": "dpi_scale",
+          "9": "resolution_pixel_width",
+          "10": "resolution_pixel_height",
+          "11": "screen_orientation"
+        },
+        "CheckEnvReq": {},
+        "CheckEnvResp": {
+          "1": "code",
+          "2": "message"
+        },
+        "ClearSendTemp": {
+          "1": "task_unique_id"
+        },
+        "ClientUiReadyState": {
+          "1": "is_ready"
+        },
+        "ClipboardChange": {
+          "1": "content_id",
+          "2": "content",
+          "3": "to_be_continued"
+        },
+        "ClipboardDataBlock": {
+          "1": "block_key",
+          "2": "block_id",
+          "3": "data"
+        },
+        "ClipboardDataBlockConfirm": {
+          "1": "block_key",
+          "2": "block_id",
+          "3": "err"
+        },
+        "ClipboardFileCancelRequest": {
+          "1": "task_id"
+        },
+        "ClipboardFileCancelResponse": {
+          "1": "task_id",
+          "2": "err"
+        },
+        "ClipboardFileContentsRequest": {
+          "1": "task_id",
+          "2": "list_index",
+          "3": "flags",
+          "4": "pos_offset",
+          "5": "requested_len"
+        },
+        "ClipboardFileContentsResponse": {
+          "1": "task_id",
+          "2": "data",
+          "3": "err",
+          "4": "pos_offset",
+          "5": "list_index"
+        },
+        "ClipboardFileDescriptor": {
+          "1": "file_name",
+          "2": "file_attributes",
+          "3": "last_write_time",
+          "4": "file_size"
+        },
+        "ClipboardFileDescriptorListRequest": {
+          "1": "task_id"
+        },
+        "ClipboardFileDescriptorListResponse": {
+          "1": "task_id",
+          "2": "segment_count",
+          "3": "err"
+        },
+        "ClipboardFileDescriptorSegment": {
+          "1": "task_id",
+          "2": "segment_id",
+          "3": "file_descs"
+        },
+        "ClipboardFileDescriptorSegmentConfirm": {
+          "1": "task_id",
+          "2": "segment_id",
+          "3": "err"
+        },
+        "ClipboardFormat": {
+          "1": "id",
+          "2": "name"
+        },
+        "ClipboardFormatDataAsk": {
+          "1": "format_id",
+          "2": "block_key",
+          "3": "format_name"
+        },
+        "ClipboardFormatDataConfirm": {
+          "1": "err",
+          "2": "block_key",
+          "3": "block_count"
+        },
+        "ClipboardFormatListRequest": {
+          "1": "formats",
+          "2": "has_action",
+          "3": "auto_save",
+          "4": "ole_drop"
+        },
+        "ClipboardFormatListResponse": {},
+        "ClipboardRequest": {
+          "1": "format_list",
+          "2": "format_data_ask",
+          "3": "data_block",
+          "4": "file_desc_list_request",
+          "5": "file_contents_request",
+          "6": "cancel_request",
+          "7": "desc_segment",
+          "8": "auto_save_complete"
+        },
+        "ClipboardResponse": {
+          "1": "format_list_response",
+          "2": "format_data_confirm",
+          "3": "data_block_confirm",
+          "4": "file_desc_list_response",
+          "5": "file_contents_response",
+          "6": "cancel_response",
+          "7": "desc_segment_confirm",
+          "8": "auto_save_complete_response"
+        },
+        "ClipboardTextChangeRequest": {
+          "1": "format_id",
+          "2": "data"
+        },
+        "ClipboardTextChangeResponse": {
+          "1": "err"
+        },
+        "CodecNegotiation": {
+          "1": "encoder_cap_list"
+        },
+        "ConnectOptions": {
+          "1": "capture_type",
+          "2": "type_value",
+          "3": "capture_params",
+          "4": "decoder_cap_list",
+          "5": "force_virtual_display",
+          "6": "virtual_display_modes",
+          "7": "virtual_display_init_resolution",
+          "8": "client_type",
+          "9": "device_id",
+          "10": "control_connect_type",
+          "11": "feature_flag",
+          "12": "client_version",
+          "13": "entitlement_data",
+          "14": "current_server_time"
+        },
+        "CreateVirtualDisplayRequest": {
+          "1": "local_resolution",
+          "2": "virtual_display_count"
+        },
+        "CreateVirtualDisplayResponse": {
+          "1": "error_code"
+        },
+        "CursorSettingReqeust": {
+          "1": "cursor_capture"
+        },
+        "CursorShape": {
+          "1": "pos_x",
+          "2": "pos_y",
+          "3": "width",
+          "4": "height",
+          "5": "byte_value",
+          "6": "cursor_type",
+          "7": "coordinate_x_scale",
+          "8": "coordinate_y_scale",
+          "9": "screen_id"
+        },
+        "DecoderCap": {
+          "1": "fps",
+          "2": "codec_type",
+          "3": "resolution_width",
+          "4": "resolution_height",
+          "5": "chroma_format"
+        },
+        "DirectoryData": {
+          "1": "entries"
+        },
+        "DirectorySizeRead": {
+          "1": "id",
+          "2": "size"
+        },
+        "DpiScale": {
+          "1": "current_dpi",
+          "2": "recommended_dpi",
+          "3": "dpis"
+        },
+        "DragDropAutoSave": {
+          "1": "dest_path"
+        },
+        "DragDropAutoSaveComplete": {
+          "1": "total_count",
+          "2": "success_count",
+          "3": "first_file_name"
+        },
+        "DragDropAutoSaveCompleteResponse": {
+          "1": "err"
+        },
+        "DragDropOleDrop": {
+          "1": "target_x",
+          "2": "target_y",
+          "3": "screen_id"
+        },
+        "DrawClearRequest": {
+          "1": "clear_type",
+          "2": "stroke_id",
+          "3": "screen_id"
+        },
+        "DrawClearResponse": {
+          "1": "error_code"
+        },
+        "DrawPoint": {
+          "1": "x",
+          "2": "y"
+        },
+        "DrawRequest": {
+          "1": "stroke_request",
+          "2": "clear_request",
+          "3": "toggle_request"
+        },
+        "DrawResponse": {
+          "1": "stroke_response",
+          "2": "clear_response",
+          "3": "toggle_response"
+        },
+        "DrawStrokeRequest": {
+          "1": "stroke_id",
+          "2": "points",
+          "3": "screen_id",
+          "4": "line_width",
+          "5": "color"
+        },
+        "DrawStrokeResponse": {
+          "1": "error_code"
+        },
+        "DrawToggleRequest": {
+          "1": "enable"
+        },
+        "DrawToggleResponse": {
+          "1": "error_code"
+        },
+        "EncoderCap": {
+          "1": "capture_mode",
+          "2": "fps",
+          "3": "corec_type",
+          "4": "resolution_width",
+          "5": "resolution_height"
+        },
+        "EnterSuperScreenFpsNotSupport": {
+          "1": "fps_count"
+        },
+        "EnterSuperScreenRequest": {
+          "1": "reason",
+          "2": "resolution",
+          "3": "dpi_scale",
+          "4": "enter_fps"
+        },
+        "EnterSuperScreenResponse": {
+          "1": "error_code"
+        },
+        "Error": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "error_detail"
+        },
+        "FeatureFlag": {
+          "1": "ff_capture_setting",
+          "2": "ff_simple_action",
+          "3": "ff_system_metrics",
+          "4": "ff_private_screen",
+          "5": "ff_update_acquire",
+          "6": "ff_file_transfer_ftp",
+          "7": "ff_file_transfer_ftp2",
+          "8": "ff_clipboard",
+          "9": "ff_qos_stat",
+          "10": "ff_mumu_control",
+          "11": "ff_virtual_mouse_device"
+        },
+        "FileDirCreate": {
+          "1": "path"
+        },
+        "FileDirectory": {
+          "1": "id",
+          "2": "path",
+          "3": "entries",
+          "4": "file_error",
+          "5": "dir_data"
+        },
+        "FileEntry": {
+          "1": "entry_type",
+          "2": "name",
+          "3": "size",
+          "4": "modified_time",
+          "5": "full_path",
+          "6": "icon_type"
+        },
+        "FileExist": {
+          "1": "path",
+          "2": "names"
+        },
+        "FileExistResponse": {
+          "1": "path",
+          "2": "results"
+        },
+        "FileExistResult": {
+          "1": "name",
+          "2": "has_same",
+          "3": "has_transfering"
+        },
+        "FileInfo": {
+          "1": "rel_path",
+          "2": "size",
+          "3": "modified_time"
+        },
+        "FileList": {
+          "1": "files"
+        },
+        "FileOperationResult": {
+          "1": "file_error",
+          "2": "err_msg",
+          "3": "path"
+        },
+        "FileRemoveDir": {
+          "1": "id",
+          "2": "path",
+          "3": "recursive"
+        },
+        "FileRemoveFile": {
+          "1": "path"
+        },
+        "FileRename": {
+          "1": "path",
+          "2": "new_name"
+        },
+        "FileTransferAsk": {
+          "1": "id",
+          "2": "last_modified",
+          "3": "file_size"
+        },
+        "FileTransferBlock": {
+          "1": "id",
+          "2": "block_id",
+          "3": "data"
+        },
+        "FileTransferBlockConfirm": {
+          "1": "id",
+          "2": "block_id",
+          "3": "err",
+          "4": "block_len"
+        },
+        "FileTransferComplete": {
+          "1": "id",
+          "2": "error"
+        },
+        "FileTransferConfirm": {
+          "1": "id",
+          "2": "skip",
+          "3": "err",
+          "4": "resume_point"
+        },
+        "FileTransferFtpRequest": {
+          "1": "receive_request",
+          "2": "send_request",
+          "3": "file_ask",
+          "4": "file_block",
+          "5": "rename",
+          "6": "dir_create",
+          "7": "remove_file",
+          "8": "remove_dir",
+          "9": "complete",
+          "10": "read_dir",
+          "11": "file_exist",
+          "12": "clear_send_temp",
+          "13": "dir_size_read"
+        },
+        "FileTransferFtpResponse": {
+          "1": "receive_response",
+          "2": "send_response",
+          "3": "file_confirm",
+          "4": "block_confirm",
+          "5": "operation_result",
+          "6": "result",
+          "7": "file_directory",
+          "8": "file_exist_response"
+        },
+        "FileTransferReceiveRequest": {
+          "1": "id",
+          "2": "path",
+          "3": "files",
+          "4": "file_op_strategy",
+          "5": "folder_name",
+          "6": "list_data",
+          "7": "task_unique_id"
+        },
+        "FileTransferReceiveResponse": {
+          "1": "id",
+          "2": "files",
+          "3": "err"
+        },
+        "FileTransferResult": {
+          "1": "id",
+          "2": "file_error",
+          "3": "err_msg"
+        },
+        "FileTransferSendRequest": {
+          "1": "id",
+          "2": "path",
+          "3": "list_data"
+        },
+        "FileTransferSendResponse": {
+          "1": "id",
+          "2": "err",
+          "3": "files",
+          "4": "folder_name",
+          "5": "list_data"
+        },
+        "FpsSettingRequest": {
+          "1": "fps"
+        },
+        "GeneralMetric": {
+          "1": "support_touch",
+          "2": "system_sound_support",
+          "3": "win_os_ver"
+        },
+        "InputEvent": {
+          "1": "touch_event"
+        },
+        "KeyValue": {
+          "1": "key",
+          "2": "value"
+        },
+        "LanguageKeyValue": {
+          "1": "key",
+          "2": "value"
+        },
+        "LanguageValue": {
+          "1": "value",
+          "2": "language_value"
+        },
+        "LaunchApp": {
+          "1": "dapp_id",
+          "2": "name",
+          "3": "target_path",
+          "4": "args",
+          "5": "app_key"
+        },
+        "LaunchCloudPcApp": {
+          "1": "dapp_id",
+          "2": "cpc_app_id",
+          "3": "name",
+          "4": "target_path",
+          "5": "args"
+        },
+        "Message": {
+          "1": "seq",
+          "2": "timestamp",
+          "3": "simple_action",
+          "4": "launch_app",
+          "5": "show_app",
+          "6": "mumu_operate",
+          "7": "screens",
+          "8": "capture_change",
+          "9": "capture_config",
+          "10": "rom_message",
+          "11": "send_to_rom",
+          "12": "report_error",
+          "13": "system_metrics",
+          "14": "report_qos_stats",
+          "15": "system_state_change",
+          "16": "query_system_state",
+          "17": "clipboard_change",
+          "18": "codec_negotiation",
+          "19": "capture_config_response",
+          "20": "input_event",
+          "21": "rpc_request",
+          "22": "rpc_response",
+          "23": "active_window_change",
+          "24": "launch_cloud_pc_app",
+          "25": "capture_setting_sync",
+          "26": "remote_download_path",
+          "27": "port_mapping_frame",
+          "28": "terminal_session_changed"
+        },
+        "MinMax": {
+          "1": "min",
+          "2": "max"
+        },
+        "MumuControl": {
+          "1": "list_vm_index",
+          "2": "type"
+        },
+        "MumuInfo": {
+          "1": "vm_index",
+          "2": "name",
+          "3": "run_status"
+        },
+        "MumuNotifyProcess": {
+          "1": "vm_index",
+          "2": "type",
+          "3": "progress"
+        },
+        "MumuNotifySimple": {
+          "1": "vm_index",
+          "2": "type",
+          "3": "error_code"
+        },
+        "MumuOperate": {
+          "1": "player_list",
+          "2": "control",
+          "3": "setting",
+          "4": "setting_range",
+          "5": "notify_process",
+          "6": "notify_result"
+        },
+        "MumuPlayerList": {
+          "1": "get_all",
+          "2": "list_info",
+          "3": "list_vm_index"
+        },
+        "MumuSetting": {
+          "1": "list_vm_index",
+          "2": "type",
+          "3": "set_or_get",
+          "4": "map_key_value",
+          "5": "get_setting_range",
+          "6": "setting_range"
+        },
+        "MumuSettingRange": {
+          "1": "vm_index",
+          "2": "language",
+          "3": "render_list",
+          "4": "performance_list",
+          "5": "resolution_list"
+        },
+        "OneKeyMultiValue": {
+          "1": "key",
+          "2": "current_value",
+          "3": "list_value"
+        },
+        "Performance": {
+          "1": "value",
+          "2": "language_value",
+          "3": "cpu_core_num",
+          "4": "mem_value"
+        },
+        "PermissionState": {
+          "1": "assistant",
+          "2": "video_capture_allowed",
+          "3": "capture_content_visible",
+          "4": "audio_capture_allowed",
+          "5": "floating_ball"
+        },
+        "PluginEnableNotificationRequest": {
+          "1": "plugin_id"
+        },
+        "PluginEnableNotificationResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "PluginNotificationRequest": {
+          "1": "plugin_id",
+          "2": "notification_type"
+        },
+        "PluginNotificationResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "PortMappingFrame": {
+          "1": "session_id",
+          "2": "rule_id",
+          "3": "stream_id",
+          "4": "type",
+          "5": "payload"
+        },
+        "PrivateScreenSettingRequest": {
+          "1": "enable",
+          "2": "privacy_type",
+          "3": "setting_source"
+        },
+        "PrivateScreenSettingResponse": {
+          "1": "error_code",
+          "2": "req_privacy_type",
+          "3": "cur_privacy_type"
+        },
+        "PrivateScreenState": {
+          "1": "error_code",
+          "2": "req_privacy_type",
+          "3": "cur_privacy_type"
+        },
+        "QueryPluginSettingRequest": {
+          "1": "plugin_id"
+        },
+        "QueryPluginSettingResponse": {
+          "1": "error_code",
+          "2": "enable",
+          "3": "plugin_id"
+        },
+        "QuerySystemState": {
+          "1": "id"
+        },
+        "QuickLaunchAppIconRequest": {
+          "1": "app_key"
+        },
+        "QuickLaunchAppIconResponse": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "app_key",
+          "4": "byte_value"
+        },
+        "QuickLaunchAppItem": {
+          "1": "app_key",
+          "2": "name",
+          "3": "icon_url",
+          "4": "target_path",
+          "5": "app_id"
+        },
+        "QuickLaunchScanRequest": {},
+        "QuickLaunchScanResponse": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "apps"
+        },
+        "QuitSuperScreenRequest": {},
+        "QuitSuperScreenResponse": {
+          "1": "error_code"
+        },
+        "ReadDir": {
+          "1": "id",
+          "2": "path"
+        },
+        "RemoteAssistFileTransferState": {
+          "1": "enabled"
+        },
+        "RemoteDownloadPath": {
+          "1": "download_path"
+        },
+        "RemoveVirtualDisplayRequest": {
+          "1": "screen_id"
+        },
+        "RemoveVirtualDisplayResponse": {
+          "1": "error_code"
+        },
+        "RenameSessionReq": {
+          "1": "session_id",
+          "2": "name"
+        },
+        "RenameSessionResp": {
+          "1": "session_id",
+          "2": "code",
+          "3": "message"
+        },
+        "ReportError": {
+          "1": "action",
+          "2": "error_code",
+          "3": "error_msg",
+          "4": "type_value"
+        },
+        "ReportQosStats": {
+          "1": "encoder_type",
+          "2": "capture_type",
+          "3": "probe_bps",
+          "4": "video_quality",
+          "5": "fast_bitrate",
+          "6": "general_bitrate",
+          "7": "hd_bitrate",
+          "8": "bluray_bitrate"
+        },
+        "RequestHeader": {
+          "1": "request_id"
+        },
+        "Resolution": {
+          "1": "value",
+          "2": "width",
+          "3": "height",
+          "4": "dpi"
+        },
+        "ResolutionSettingRequest": {
+          "1": "resolution_width",
+          "2": "resolution_height"
+        },
+        "ResponseHeader": {
+          "1": "request_id"
+        },
+        "RomMessage": {
+          "1": "name",
+          "2": "value",
+          "3": "index",
+          "4": "byte_value"
+        },
+        "RpcRequest": {
+          "1": "request_header",
+          "2": "capture_setting",
+          "3": "fps_setting",
+          "4": "video_quality_setting",
+          "5": "cursor_setting",
+          "6": "resolution_setting",
+          "7": "private_screen_setting",
+          "8": "file_transfer_ftp_request",
+          "9": "clip_request",
+          "10": "text_change_request",
+          "11": "mouse_switch_request",
+          "12": "create_virtual_display_req",
+          "13": "remove_virtual_display_req",
+          "14": "quit_super_screen",
+          "15": "send_video_track_req",
+          "16": "query_plugin_setting_req",
+          "17": "update_plugin_setting_req",
+          "18": "start_download_and_install_plugin_req",
+          "19": "plugin_enable_notification_req",
+          "20": "plugin_notification_req",
+          "21": "virtual_audio_driver_policy_req",
+          "22": "flip_screen_req",
+          "23": "quick_launch_scan_req",
+          "24": "quick_launch_app_icon_req",
+          "25": "update_screen_saver_req",
+          "26": "enter_super_screen_req",
+          "27": "draw_req",
+          "28": "terminal_check_env_req",
+          "29": "terminal_rename_session_req",
+          "30": "user_entitlement_sync_req"
+        },
+        "RpcResponse": {
+          "1": "response_header",
+          "2": "capture_setting",
+          "3": "private_screen_setting",
+          "4": "file_transfer_ftp_response",
+          "5": "clip_response",
+          "6": "text_change_response",
+          "7": "mouse_switch_response",
+          "8": "create_virtual_display_rsp",
+          "9": "remove_virtual_display_rsp",
+          "10": "quit_super_screen",
+          "11": "send_video_track_rsp",
+          "12": "query_plugin_setting_rsp",
+          "13": "update_plugin_setting_rsp",
+          "14": "start_download_and_install_plugin_rsp",
+          "15": "plugin_enable_notification_rsp",
+          "16": "plugin_notification_rsp",
+          "17": "virtual_audio_driver_policy_rsp",
+          "18": "flip_screen_rsp",
+          "19": "quick_launch_scan_rsp",
+          "20": "quick_launch_app_icon_rsp",
+          "21": "update_screen_saver_rsp",
+          "22": "enter_super_screen_rep",
+          "23": "draw_resp",
+          "24": "terminal_check_env_resp",
+          "26": "terminal_rename_session_resp",
+          "27": "user_entitlement_sync_rsp"
+        },
+        "Screen": {
+          "1": "id",
+          "2": "fps",
+          "3": "resolutions",
+          "4": "current_resolution",
+          "5": "screen_type",
+          "6": "init_resolution",
+          "7": "is_primary_screen",
+          "8": "dpr",
+          "9": "dpi_scale",
+          "10": "display_name",
+          "11": "resolution_type",
+          "12": "video_track_index",
+          "13": "builtin_screen_type"
+        },
+        "ScreenResolution": {
+          "1": "width",
+          "2": "height"
+        },
+        "ScreenSources": {
+          "1": "screens",
+          "2": "current_screen_id"
+        },
+        "SecureDesktopState": {
+          "1": "is_locked",
+          "2": "is_sas_shown",
+          "3": "pos_x",
+          "4": "pos_y",
+          "5": "is_support_auto_logon",
+          "6": "is_client_ui_ready"
+        },
+        "SendFlipScreenRequest": {
+          "1": "screen_orientation"
+        },
+        "SendFlipScreenResponse": {
+          "1": "error_code"
+        },
+        "SendToRom": {
+          "1": "input_type",
+          "2": "input_msg",
+          "3": "index"
+        },
+        "SendVideoTrackRequest": {
+          "1": "video_track_index"
+        },
+        "SendVideoTrackResponse": {
+          "1": "error_code"
+        },
+        "SettingMetric": {
+          "1": "keep_mute",
+          "2": "mute_permanent",
+          "3": "auto_lock",
+          "4": "private_screen",
+          "5": "file_transfer_save_location",
+          "6": "virtual_mouse_switch",
+          "7": "private_screen_type",
+          "8": "capture_permission_state",
+          "9": "operation_permission_state",
+          "10": "control_allowed_state"
+        },
+        "SettingRangePerformance": {
+          "1": "key",
+          "2": "key_custom_cpu",
+          "3": "key_custom_mem",
+          "4": "current_value",
+          "5": "current_custom_cpu",
+          "6": "current_custom_mem",
+          "7": "list_range_custom_cpu",
+          "8": "list_range_custom_mem",
+          "9": "list_performance"
+        },
+        "SettingRangeResolution": {
+          "1": "key",
+          "2": "key_custom_resolution_width",
+          "3": "key_custom_resolution_height",
+          "4": "key_custom_resolution_dpi",
+          "5": "current_value",
+          "6": "current_custom_width",
+          "7": "current_custom_height",
+          "8": "current_custom_dpi",
+          "9": "range_resolution_width",
+          "10": "range_resolution_height",
+          "11": "range_resolution_dpi",
+          "12": "list_resolution"
+        },
+        "ShowApp": {
+          "1": "dapp_id",
+          "2": "name",
+          "3": "target_path",
+          "4": "args"
+        },
+        "SimpleAction": {
+          "1": "action",
+          "2": "args",
+          "3": "key_toggle",
+          "4": "feature_flag",
+          "5": "value"
+        },
+        "StartDownloadAndInstallPluginRequest": {
+          "1": "plugin_id"
+        },
+        "StartDownloadAndInstallPluginResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "SystemMetrics": {
+          "1": "metrics",
+          "2": "response",
+          "3": "general",
+          "4": "setting"
+        },
+        "SystemStateChange": {
+          "1": "sd_state",
+          "2": "cursor_shape",
+          "3": "permission_state",
+          "4": "remote_assist_file_transfer_state",
+          "5": "private_screen_state",
+          "6": "client_ui_ready_state"
+        },
+        "TaskId": {
+          "1": "task_id",
+          "2": "file_index"
+        },
+        "TerminalSessionChanged": {},
+        "TouchEvent": {
+          "1": "event_type",
+          "2": "touch_points"
+        },
+        "TouchEventPoint": {
+          "1": "id",
+          "2": "x",
+          "3": "y",
+          "4": "radius_x",
+          "5": "radius_y",
+          "6": "angle",
+          "7": "pressure"
+        },
+        "UpdatePluginSettingRequest": {
+          "1": "plugin_id",
+          "2": "enable"
+        },
+        "UpdatePluginSettingResponse": {
+          "1": "error_code",
+          "2": "plugin_package_size",
+          "3": "plugin_id",
+          "4": "enable"
+        },
+        "UpdateScreenSaverRequest": {},
+        "UpdateScreenSaverResponse": {
+          "1": "error_code"
+        },
+        "UserEntitlementSyncRequest": {
+          "1": "entitlement_data",
+          "2": "current_server_time"
+        },
+        "UserEntitlementSyncResponse": {
+          "1": "error_code"
+        },
+        "VideoQualitySettingReqeust": {
+          "1": "frame_quality"
+        },
+        "VirtualAudioDriverPolicyRequest": {
+          "1": "policy"
+        },
+        "VirtualAudioDriverPolicyResponse": {
+          "1": "error_code"
+        },
+        "VirtualDisplayInitResolution": {
+          "1": "width",
+          "2": "height"
+        },
+        "VirtualDisplayMode": {
+          "1": "width",
+          "2": "height",
+          "3": "VSync"
+        },
+        "VirtualMouseSwitchRequest": {
+          "1": "enable"
+        },
+        "VirtualMouseSwitchResponse": {
+          "1": "error_code"
+        },
+        "WinRect": {
+          "1": "left",
+          "2": "top",
+          "3": "width",
+          "4": "height",
+          "5": "pixel_width",
+          "6": "pixel_height"
+        }
+      },
+      "enums": {
+        "ActionKeyToggle.KeyType": {
+          "0": "UNKNOWN",
+          "1": "CAPS_LOCK",
+          "2": "NUM_LOCK",
+          "3": "SCROLL_LOCK"
+        },
+        "ActionKeyToggle.Toggle": {
+          "0": "TOGGLE",
+          "1": "OFF",
+          "2": "ON"
+        },
+        "BuiltinScreenType": {
+          "0": "BS_UNKOWN",
+          "1": "BS_BUILTIN",
+          "2": "BS_NOT_BUILTIN"
+        },
+        "CaptureChange.TypeEnum": {
+          "0": "CT_DESKTOP",
+          "1": "CT_WINDOW",
+          "2": "CT_MUMU",
+          "3": "CT_HOOK",
+          "99": "CT_NONE"
+        },
+        "CaptureConfig.ClientType": {
+          "0": "Client_IOS",
+          "1": "Client_MAC",
+          "2": "Client_ANDROID",
+          "3": "Client_WINDOWS",
+          "5": "Client_LINUX"
+        },
+        "CaptureConfig.FPSValue": {
+          "0": "FPS_30",
+          "1": "FPS_60",
+          "2": "FPS_90",
+          "3": "FPS_144"
+        },
+        "CaptureConfig.FrameQuality": {
+          "0": "QUALITY_Unknown",
+          "1": "QUALITY_Fast",
+          "2": "QUALITY_General",
+          "3": "QUALITY_HD",
+          "4": "QUALITY_Bluray",
+          "5": "QUALITY_Auto"
+        },
+        "CaptureMode": {
+          "0": "CaptureMode_UNKNOWN",
+          "1": "CaptureMode_DESKTOP",
+          "2": "CaptureMode_WINDOW",
+          "3": "CaptureMode_MUMU",
+          "4": "CaptureMode_HOOK",
+          "5": "CaptureMode_GLOBAL"
+        },
+        "ChooseResolutionType": {
+          "0": "ChooseType_UNKNOWN",
+          "1": "ChooseType_DEFAULT",
+          "2": "ChooseType_FOLLOW_LOCAL",
+          "3": "ChooseType_FOLLOW_REMOTE",
+          "4": "ChooseType_RESOLUTION"
+        },
+        "ChromaFormat": {
+          "0": "ChromaFormat_UNKNOWN",
+          "1": "ChromaFormat_420",
+          "2": "ChromaFormat_422",
+          "3": "ChromaFormat_444",
+          "4": "ChromaFormat_400"
+        },
+        "ClientType": {
+          "0": "Client_UNSPECIFIED",
+          "1": "Client_IOS",
+          "2": "Client_ANDROID",
+          "3": "Client_WINDOWS",
+          "4": "Client_MAC",
+          "5": "Client_LINUX"
+        },
+        "ClipboardChange.TypeEnum": {
+          "0": "UNKNOWN",
+          "1": "TEXT"
+        },
+        "ClipboardError": {
+          "0": "CB_UNSPECIFIED",
+          "1": "CB_SUCCEEDED",
+          "2": "CB_FAILED"
+        },
+        "CodecType": {
+          "0": "CodecType_UNKNOWN",
+          "1": "CodecType_H264",
+          "2": "CodecType_H265"
+        },
+        "ConnectOptions.TypeEnum": {
+          "0": "CT_UNKNOWN",
+          "1": "CT_DESKTOP",
+          "2": "CT_WINDOW",
+          "3": "CT_MUMU",
+          "4": "CT_HOOK",
+          "5": "CT_FILETRANSFER",
+          "6": "CT_SECOND_SCREEN",
+          "7": "CT_QUICKLAUNCH",
+          "8": "CT_TERMINAL",
+          "9": "CT_PORTMAPPING"
+        },
+        "ControlConnectType": {
+          "0": "ControlConnectType_UNKNOWN",
+          "1": "ControlConnectType_Normal",
+          "2": "ControlConnectType_Assistance"
+        },
+        "DrawClearRequest.ClearType": {
+          "0": "CLEAR_TYPE_UNKNOWN",
+          "1": "CLEAR_TYPE_ALL",
+          "2": "CLEAR_TYPE_BY_ID"
+        },
+        "EnterSuperScreenRequest.EnterReason": {
+          "0": "REASON_UNKNOWN",
+          "1": "REASON_MANUAL",
+          "2": "REASON_FPS_NOT_SUPPORT"
+        },
+        "FF_CaptureSetting": {
+          "0": "FF_CAPTURE_SETTING_UNKNOWN",
+          "1": "FF_CAPTURE_SETTING_INIT_VERION",
+          "2": "FF_CAPTURE_SETTING_AUTO_CREATE_VIRTUAL_DISPLAY",
+          "3": "FF_CAPTURE_SETTING_CHROMA_SAMPLING",
+          "4": "FF_CAPTURE_SETTING_CUSTOM_BITRATE",
+          "5": "FF_CAPTURE_SETTING_DPI_SCALE",
+          "6": "FF_CAPTURE_SETTING_HDR"
+        },
+        "FF_Clipboard": {
+          "0": "FF_CLIPBOARD_UNKNOWN",
+          "1": "FF_CLIPBOARD_INIT_VERION",
+          "2": "FF_CLIPBOARD_SUPPORT_FILE",
+          "3": "FF_CLIPBOARD_SUPPORT_TEXT_CHANGE"
+        },
+        "FF_FileTransfer_FTP": {
+          "0": "FF_FILE_TRANSFER_FTP_UNKNOWN",
+          "1": "FF_FILE_TRANSFER_FTP_INIT_VERION",
+          "2": "FF_FILE_TRANSFER_FTP_LIST_COMPRESS"
+        },
+        "FF_FileTransfer_FTP2": {
+          "0": "FF_FILE_TRANSFER_FTP2_UNKNOWN",
+          "1": "FF_FILE_TRANSFER_FTP2_RESUMABLE",
+          "2": "FF_FILE_TRANSFER_FTP2_SPEEDY"
+        },
+        "FF_PrivateScreenSetting": {
+          "0": "FF_PRIVATE_SCREEN_SETTING_UNKNOWN",
+          "1": "FF_PRIVATE_SCREEN_SETTING_INIT_VERION",
+          "2": "FF_PRIVATE_SCREEN_ENHANCED_PRIVACY"
+        },
+        "FF_Qos_Stat": {
+          "0": "FF_QOS_STAT_UNKNOWN",
+          "1": "FF_QOS_STAT_INIT_VERION"
+        },
+        "FF_SimpleAction": {
+          "0": "FF_SIMPLE_ACTION_UNKNOWN",
+          "1": "FF_SIMPLE_ACTION_MUTING",
+          "2": "FF_SIMPLE_ACTION_AUTO_LOCK",
+          "3": "FF_SIMPLE_ACTION_STOP_STREAMING"
+        },
+        "FF_SystemMetrics": {
+          "0": "FF_SYSTEM_METRICS_UNKNOWN",
+          "1": "FF_SYSTEM_METRICS_SETTING",
+          "2": "FF_SYSTEM_METRICS_SETTING_AUTO_LOCK",
+          "3": "FF_SYSTEM_METRICS_SETTING_PRIVATE_SCREEN"
+        },
+        "FF_UpdateAcquire": {
+          "0": "FF_UPDATE_ACQUIRE_UNKNOWN",
+          "1": "FF_UPDATE_ACQUIRE_INIT_VERION"
+        },
+        "FPS": {
+          "0": "FPS_UNKNOWN",
+          "1": "FPS_30",
+          "2": "FPS_60",
+          "3": "FPS_90",
+          "4": "FPS_144"
+        },
+        "FileOperationStrategy": {
+          "0": "FOS_UNSPECIFIED",
+          "1": "FOS_OVERRIDE",
+          "2": "FOS_DUPLICATE",
+          "3": "FOS_SKIP",
+          "4": "FOS_RESUME"
+        },
+        "FileTransferError": {
+          "0": "FT_UNSPECIFIED",
+          "1": "FT_SUCCEEDED",
+          "2": "FT_UNEXPECTED_ERROR",
+          "3": "FT_PROTOCOL_ERROR",
+          "4": "FT_PERMISSION_DENIED",
+          "5": "FT_OUT_OF_DISK_SPACE",
+          "6": "FT_IO_ERROR",
+          "7": "FT_CANCELED",
+          "8": "FT_NOT_LOGGED_IN",
+          "9": "FT_FILE_NOT_FOUND",
+          "10": "FT_PAUSED",
+          "11": "FT_FILE_NOT_RESUMABLE",
+          "12": "FT_PERMISSION_AUTHORIZATION_PENDING"
+        },
+        "FileType": {
+          "0": "FT_Dir",
+          "2": "FT_DirLink",
+          "3": "FT_DirDrive",
+          "4": "FT_File",
+          "5": "FT_FileLink"
+        },
+        "MuMu_Control": {
+          "0": "FF_MUMU_CONTROL_UNKNOWN",
+          "1": "FF_MUMU_CONTROL_INIT_VERION"
+        },
+        "MumuControl.enumType": {
+          "0": "kMumuControlLaunch",
+          "1": "kMumuControlShutdown",
+          "2": "kMumuControlRestart",
+          "3": "kMumuControlDelete",
+          "4": "kMumuControlCreate",
+          "5": "kMumuControlCopy"
+        },
+        "MumuInfo.enumRunStatus": {
+          "0": "kMumuRunStatusNotRun",
+          "1": "kMumuRunStatusProcessStart",
+          "2": "kMumuRunStatusCompleteCommunication",
+          "3": "kMumuRunStatusAndroidComplete",
+          "4": "kMumuRunStatusClosing",
+          "5": "kMumuRunStatusLaunchFailed"
+        },
+        "MumuSetting.enumType": {
+          "0": "kMumuSettingLocal",
+          "1": "kMumuSettingGlobal"
+        },
+        "PermissionAuthState": {
+          "0": "PERMISSION_STATE_UNKOWN",
+          "1": "PERMISSION_STATE_REJECT",
+          "2": "PERMISSION_STATE_ALLOW"
+        },
+        "PortMappingFrame.FrameType": {
+          "0": "SYN",
+          "1": "FIN",
+          "2": "DATA",
+          "3": "SYN_ACK",
+          "4": "DATA_ACK"
+        },
+        "PrivateScreenType": {
+          "0": "PS_UNSPECIFIED",
+          "1": "PS_NOT_SET",
+          "2": "PS_NORMAL_PRIVACY",
+          "3": "PS_ENHANCED_PRIVACY"
+        },
+        "QuerySystemState.StateId": {
+          "0": "SS_ID_NONE",
+          "1": "SS_ID_SECURE_DESKTOP_STATE"
+        },
+        "ReportError.Action": {
+          "0": "RE_ACTION_CAPTURE_DESKTOP",
+          "1": "RE_ACTION_CAPTURE_WINDOW",
+          "2": "RE_ACTION_CAPTURE_MUMU",
+          "3": "RE_ACTION_CAPTURE_HOOK"
+        },
+        "ScreenOrientation": {
+          "0": "SO_UNSPECIFIED",
+          "1": "SO_LANDSCAPE",
+          "2": "SO_PORTRAIT"
+        },
+        "ScreenType": {
+          "0": "ScreenType_Physics",
+          "1": "ScreenType_Virtual",
+          "2": "ScreenType_Super"
+        },
+        "SendToRom.MessageType": {
+          "0": "RomMsg_VINPUT",
+          "1": "RomMsg_Text",
+          "2": "RomMsg_Snapshot",
+          "3": "RomMsg_TabManage",
+          "4": "RomMsg_Rotation",
+          "5": "RomMsg_Volume"
+        },
+        "SimpleAction.ActionType": {
+          "0": "ACTION_TYPE_ECHO_REQUEST",
+          "1": "ACTION_TYPE_ECHO_RESPONSE",
+          "2": "ACTION_TYPE_SHOW_DESKTOP",
+          "3": "ACTION_TYPE_SHOW_WINDOWS",
+          "4": "ACTION_TYPE_CAPTURE_DESKTOP",
+          "5": "ACTION_TYPE_CAPTURE_WINDOW",
+          "6": "ACTION_TYPE_CAPTURE_MUMU",
+          "7": "ACTION_TYPE_STOP_CAPTURE",
+          "8": "ACTION_TYPE_RESTART_CAPTURE",
+          "9": "ACTION_TYPE_REBOOT_SYSTEM",
+          "10": "ACTION_TYPE_LOCK_SYSTEM",
+          "11": "ACTION_TYPE_KEY_TOGGLE",
+          "12": "ACTION_TYPE_SHUTDOWN_SYSTEM",
+          "13": "ACTION_TYPE_SHOW_TASKMGR",
+          "14": "ACTION_TYPE_MUTE_SYSTEM",
+          "15": "ACTION_TYPE_AUTO_UNLOCK_SYSTEM",
+          "16": "ACTION_TYPE_MUTE_RESTORE",
+          "17": "ACTION_TYPE_MUTE_PERMANENT",
+          "18": "ACTION_TYPE_MUTE_TEMPORARY",
+          "19": "ACTION_TYPE_SET_AUTO_LOCK",
+          "20": "ACTION_TYPE_STOP_ACQUIRE_UPDATE",
+          "21": "ACTION_TYPE_QUIT_CAPTURE",
+          "22": "ACTION_TYPE_ACQUIRE_SYSTEM_INFO",
+          "23": "ACTION_TYPE_MICROPHONE_OPENED",
+          "24": "ACTION_TYPE_MICROPHONE_CLOSED",
+          "25": "ACTION_TYPE_SPEAKER_OPENED",
+          "26": "ACTION_TYPE_SPEAKER_CLOSED",
+          "27": "ACTION_TYPE_NEED_RESTART_USERAPP"
+        },
+        "SystemMetrics.Metric": {
+          "0": "METRIC_MUMU",
+          "1": "METRIC_GENERAL",
+          "2": "METRIC_SETTING"
+        },
+        "SystemSoundSupport": {
+          "0": "SS_UNKOWN",
+          "1": "SS_NONSUPPORT",
+          "2": "SS_SUPPORT"
+        },
+        "TouchEvent.TouchEventType": {
+          "0": "TOUCH_POINT_UNDEFINED",
+          "1": "TOUCH_POINT_START",
+          "2": "TOUCH_POINT_MOVE",
+          "3": "TOUCH_POINT_END",
+          "4": "TOUCH_POINT_CANCEL"
+        },
+        "VideoQuality": {
+          "0": "VideoQuality_UNKNOWN",
+          "1": "VideoQuality_Fast",
+          "2": "VideoQuality_General",
+          "3": "VideoQuality_HD",
+          "4": "VideoQuality_Bluray",
+          "5": "VideoQuality_Auto",
+          "6": "VideoQuality_Custom"
+        },
+        "Virtual_Mouse_Device": {
+          "0": "FF_VIRTUAL_MOUSE_DEVICE_UNKNOWN",
+          "1": "FF_VIRTUAL_MOUSE_DEVICE_INIT_VERION"
+        },
+        "enumMumuErrorCode": {
+          "0": "kMumuErrorCodeSuccess",
+          "1": "kMumuErrorCodeFailed"
+        },
+        "enumMumuNotifyType": {
+          "0": "kMumuNotifyLaunch",
+          "1": "kMumuNotifyShutdown",
+          "2": "kMumuNotifyRestart",
+          "3": "kMumuNotifyDelete",
+          "4": "kMumuNotifyCreate",
+          "5": "kMumuNotifyCopy",
+          "6": "kMumuNotifyPlayerCrash",
+          "7": "kMumuNotifyPlayerHeadlessCrash"
+        }
+      }
+    }
+  },
+  "windows": {
+    "present": true,
+    "components": {
+      "$_38_/GameViewerService.exe": {
+        "size": 8470520,
+        "sha256": "0c3dcc3d14b826f6091016fefbe0d5ad65c042f5f6aa50a8008057689ab6a10b"
+      },
+      "$_38_/GameViewerServer.exe": {
+        "size": 34669560,
+        "sha256": "176bf27fff5efa29a5710c5c9c765dd352b04f5c2fac1fc444248acfa47a843e"
+      },
+      "$_38_/GameViewer.exe": {
+        "size": 79692280,
+        "sha256": "c5a6f76bddab932b4c6ee69fe699cb74b3ac53f2564fcb8fff12cece0e27a093"
+      },
+      "$_38_/streamer.dll": {
+        "size": 20453368,
+        "sha256": "fa1af76d339a8b836c160f702dabe339685e13f30e02c27a71f1a6c231bd1324"
+      },
+      "$_38_/Upgrade.exe": {
+        "size": 30478840,
+        "sha256": "1199be21fd91b5003da51852497caeccdf28b8735caa06196cbafe2bcddc3ec9"
+      },
+      "$_38_/Uninstall.exe": {
+        "size": 456456,
+        "sha256": "627428f8f5b1a4fe5b70288aa8eebb538cf8cbab2e956b7a3e623e931b17bc6e"
+      },
+      "$_38_/cleanup_utils.exe": {
+        "size": 11228664,
+        "sha256": "994748ea9a1e1ce99621cd3a8efc19f8aa6ab5c46c17e24caaf8803520a9d4d5"
+      },
+      "$_38_/uuyc-mux.exe": {
+        "size": 10003448,
+        "sha256": "1551a49947484a4ea3224802c2c038e9221a85e2bf34ad3785dae23e7c7faaae"
+      },
+      "$_38_/conpty_bridge.exe": {
+        "size": 6556664,
+        "sha256": "cfbc5dab87af35100c1ffe6556bf64c14fabaf149a6510529d9ce0067dcfe78e"
+      },
+      "$_38_/drivers/DriverHelper.exe": {
+        "size": 554488,
+        "sha256": "f4e33cf657fadb502d9ed3ce4e3afe5942226f9ddd56ad65580d9fa6afd54d44"
+      },
+      "$_38_/drivers/GameViewerIddDriver/GameViewerIddDriver.dll": {
+        "size": 67824,
+        "sha256": "5c584ea95474957983c0ae0862d2c1844d558d78b4b2c7c7a9ad704092240a5e"
+      },
+      "$_38_/drivers/uuycinput/uuycinput.sys": {
+        "size": 51440,
+        "sha256": "4e1d499fda70b74651adf84813ff55288597ee884b62fbe42951e9d26dd67cb8"
+      },
+      "$_38_/drivers/uuycinput/uuycinputmf.sys": {
+        "size": 19696,
+        "sha256": "fc48084b7ffdbf14f223d488d7047ae2c7a75e2a8406ab569be1990afc4444e5"
+      },
+      "$_38_/drivers/nevaudio/nevaudio.sys": {
+        "size": 157936,
+        "sha256": "617357b68e5b53187560adaf53558bfee64cbf903779861f23472db1a69667c5"
+      }
+    },
+    "dynamic_anchors": {
+      "streamer_dll": {
+        "sha256": "fa1af76d339a8b836c160f702dabe339685e13f30e02c27a71f1a6c231bd1324",
+        "size": 20453368,
+        "image_base": "0x180000000",
+        "ExchangeControllerInterface_rva": "0xa2a950",
+        "controller_table_rva": "0x12e7e90",
+        "controller_send_slot_rvas": {
+          "10": "0xa2d450",
+          "11": "0xa2d4a0",
+          "12": "0xa2d4f0",
+          "13": "0xa2d540"
+        },
+        "ExchangeControlledInterface_rva": "0xa2a9e0",
+        "controlled_table_rva": "0x12e7dd0",
+        "controlled_send_slot_rvas": {
+          "8": "0xa2dd70",
+          "9": "0xa2ddc0",
+          "10": "0xa2de10",
+          "11": "0xa2de60"
+        },
+        "slog_v1_build_header_rva": "0xd295c0",
+        "slog_v1_encrypt_record_rva": "0xd29860",
+        "slog_v1_encrypt_record_prologue": "40555356488d6c24"
+      },
+      "gameviewer_server_exe": {
+        "sha256": "176bf27fff5efa29a5710c5c9c765dd352b04f5c2fac1fc444248acfa47a843e",
+        "size": 34669560,
+        "image_base": "0x140000000",
+        "mipc_send_rva": "0xb34610",
+        "mipc_send_prologue": "48895c240848896c",
+        "slog_v2_build_header_rva": "0x26b070",
+        "slog_v2_compress_record_rva": "0x266850",
+        "slog_v2_compress_record_prologue": "48895c240848896c"
+      }
+    },
+    "invariants": {
+      "streamer_version": "streamer/V4.16.1",
+      "webrtc_build": "5405.1.30",
+      "rsfec_210b_table_sha256": null,
+      "mipc_512k_cap_present": true,
+      "slog_v2_magic_present": true,
+      "kernel_ecs5_pubkey_sha256": "9683bc41457fb92456a95e05d0eed1d1263752c81d1bdd2a4062237713be1aa8",
+      "gvs_kernel_sig_valid": true
+    },
+    "gv_pb": {
+      "file_descriptor_count": 14,
+      "message_count": 178,
+      "enum_count": 51,
+      "messages": {
+        "ScreenResolution": {
+          "1": "width",
+          "2": "height"
+        },
+        "FeatureFlag": {
+          "1": "ff_capture_setting",
+          "2": "ff_simple_action",
+          "3": "ff_system_metrics",
+          "4": "ff_private_screen",
+          "5": "ff_update_acquire",
+          "6": "ff_file_transfer_ftp",
+          "7": "ff_file_transfer_ftp2",
+          "8": "ff_clipboard",
+          "9": "ff_qos_stat",
+          "10": "ff_mumu_control",
+          "11": "ff_virtual_mouse_device"
+        },
+        "TouchEventPoint": {
+          "1": "id",
+          "2": "x",
+          "3": "y",
+          "4": "radius_x",
+          "5": "radius_y",
+          "6": "angle",
+          "7": "pressure"
+        },
+        "TouchEvent": {
+          "1": "event_type",
+          "2": "touch_points"
+        },
+        "InputEvent": {
+          "1": "touch_event"
+        },
+        "PortMappingFrame": {
+          "1": "session_id",
+          "2": "rule_id",
+          "3": "stream_id",
+          "4": "type",
+          "5": "payload"
+        },
+        "DrawPoint": {
+          "1": "x",
+          "2": "y"
+        },
+        "DrawStrokeRequest": {
+          "1": "stroke_id",
+          "2": "points",
+          "3": "screen_id",
+          "4": "line_width",
+          "5": "color"
+        },
+        "DrawStrokeResponse": {
+          "1": "error_code"
+        },
+        "DrawClearRequest": {
+          "1": "clear_type",
+          "2": "stroke_id",
+          "3": "screen_id"
+        },
+        "DrawClearResponse": {
+          "1": "error_code"
+        },
+        "DrawToggleRequest": {
+          "1": "enable"
+        },
+        "DrawToggleResponse": {
+          "1": "error_code"
+        },
+        "DrawRequest": {
+          "1": "stroke_request",
+          "2": "clear_request",
+          "3": "toggle_request"
+        },
+        "DrawResponse": {
+          "1": "stroke_response",
+          "2": "clear_response",
+          "3": "toggle_response"
+        },
+        "SecureDesktopState": {
+          "1": "is_locked",
+          "2": "is_sas_shown",
+          "3": "pos_x",
+          "4": "pos_y",
+          "5": "is_support_auto_logon",
+          "6": "is_client_ui_ready"
+        },
+        "ClientUiReadyState": {
+          "1": "is_ready"
+        },
+        "CursorShape": {
+          "1": "pos_x",
+          "2": "pos_y",
+          "3": "width",
+          "4": "height",
+          "5": "byte_value",
+          "6": "cursor_type",
+          "7": "coordinate_x_scale",
+          "8": "coordinate_y_scale",
+          "9": "screen_id"
+        },
+        "PermissionState": {
+          "1": "assistant",
+          "2": "video_capture_allowed",
+          "3": "capture_content_visible",
+          "4": "audio_capture_allowed",
+          "5": "floating_ball"
+        },
+        "RemoteAssistFileTransferState": {
+          "1": "enabled"
+        },
+        "PrivateScreenState": {
+          "1": "error_code",
+          "2": "req_privacy_type",
+          "3": "cur_privacy_type"
+        },
+        "SystemStateChange": {
+          "1": "sd_state",
+          "2": "cursor_shape",
+          "3": "permission_state",
+          "4": "remote_assist_file_transfer_state",
+          "5": "private_screen_state",
+          "6": "client_ui_ready_state"
+        },
+        "QuerySystemState": {
+          "1": "id"
+        },
+        "ClipboardFormat": {
+          "1": "id",
+          "2": "name"
+        },
+        "DragDropAutoSave": {
+          "1": "dest_path"
+        },
+        "DragDropAutoSaveComplete": {
+          "1": "total_count",
+          "2": "success_count",
+          "3": "first_file_name"
+        },
+        "DragDropAutoSaveCompleteResponse": {
+          "1": "err"
+        },
+        "DragDropOleDrop": {
+          "1": "target_x",
+          "2": "target_y",
+          "3": "screen_id"
+        },
+        "ClipboardFormatListRequest": {
+          "1": "formats",
+          "2": "has_action",
+          "3": "auto_save",
+          "4": "ole_drop"
+        },
+        "ClipboardFormatListResponse": {},
+        "ClipboardFormatDataAsk": {
+          "1": "format_id",
+          "2": "block_key",
+          "3": "format_name"
+        },
+        "ClipboardFormatDataConfirm": {
+          "1": "err",
+          "2": "block_key",
+          "3": "block_count"
+        },
+        "ClipboardDataBlock": {
+          "1": "block_key",
+          "2": "block_id",
+          "3": "data"
+        },
+        "ClipboardDataBlockConfirm": {
+          "1": "block_key",
+          "2": "block_id",
+          "3": "err"
+        },
+        "ClipboardFileDescriptor": {
+          "1": "file_name",
+          "2": "file_attributes",
+          "3": "last_write_time",
+          "4": "file_size"
+        },
+        "ClipboardFileDescriptorListRequest": {
+          "1": "task_id"
+        },
+        "ClipboardFileDescriptorListResponse": {
+          "1": "task_id",
+          "2": "segment_count",
+          "3": "err"
+        },
+        "ClipboardFileDescriptorSegment": {
+          "1": "task_id",
+          "2": "segment_id",
+          "3": "file_descs"
+        },
+        "ClipboardFileDescriptorSegmentConfirm": {
+          "1": "task_id",
+          "2": "segment_id",
+          "3": "err"
+        },
+        "ClipboardFileContentsRequest": {
+          "1": "task_id",
+          "2": "list_index",
+          "3": "flags",
+          "4": "pos_offset",
+          "5": "requested_len"
+        },
+        "ClipboardFileContentsResponse": {
+          "1": "task_id",
+          "2": "data",
+          "3": "err",
+          "4": "pos_offset",
+          "5": "list_index"
+        },
+        "ClipboardFileCancelRequest": {
+          "1": "task_id"
+        },
+        "ClipboardFileCancelResponse": {
+          "1": "task_id",
+          "2": "err"
+        },
+        "ClipboardTextChangeRequest": {
+          "1": "format_id",
+          "2": "data"
+        },
+        "ClipboardTextChangeResponse": {
+          "1": "err"
+        },
+        "ClipboardRequest": {
+          "1": "format_list",
+          "2": "format_data_ask",
+          "3": "data_block",
+          "4": "file_desc_list_request",
+          "5": "file_contents_request",
+          "6": "cancel_request",
+          "7": "desc_segment",
+          "8": "auto_save_complete"
+        },
+        "ClipboardResponse": {
+          "1": "format_list_response",
+          "2": "format_data_confirm",
+          "3": "data_block_confirm",
+          "4": "file_desc_list_response",
+          "5": "file_contents_response",
+          "6": "cancel_response",
+          "7": "desc_segment_confirm",
+          "8": "auto_save_complete_response"
+        },
+        "MumuInfo": {
+          "1": "vm_index",
+          "2": "name",
+          "3": "run_status"
+        },
+        "MumuPlayerList": {
+          "1": "get_all",
+          "2": "list_info",
+          "3": "list_vm_index"
+        },
+        "KeyValue": {
+          "1": "key",
+          "2": "value"
+        },
+        "LanguageValue": {
+          "1": "value",
+          "2": "language_value"
+        },
+        "LanguageKeyValue": {
+          "1": "key",
+          "2": "value"
+        },
+        "OneKeyMultiValue": {
+          "1": "key",
+          "2": "current_value",
+          "3": "list_value"
+        },
+        "Performance": {
+          "1": "value",
+          "2": "language_value",
+          "3": "cpu_core_num",
+          "4": "mem_value"
+        },
+        "SettingRangePerformance": {
+          "1": "key",
+          "2": "key_custom_cpu",
+          "3": "key_custom_mem",
+          "4": "current_value",
+          "5": "current_custom_cpu",
+          "6": "current_custom_mem",
+          "7": "list_range_custom_cpu",
+          "8": "list_range_custom_mem",
+          "9": "list_performance"
+        },
+        "MinMax": {
+          "1": "min",
+          "2": "max"
+        },
+        "Resolution": {
+          "1": "value",
+          "2": "width",
+          "3": "height",
+          "4": "dpi"
+        },
+        "SettingRangeResolution": {
+          "1": "key",
+          "2": "key_custom_resolution_width",
+          "3": "key_custom_resolution_height",
+          "4": "key_custom_resolution_dpi",
+          "5": "current_value",
+          "6": "current_custom_width",
+          "7": "current_custom_height",
+          "8": "current_custom_dpi",
+          "9": "range_resolution_width",
+          "10": "range_resolution_height",
+          "11": "range_resolution_dpi",
+          "12": "list_resolution"
+        },
+        "MumuSettingRange": {
+          "1": "vm_index",
+          "2": "language",
+          "3": "render_list",
+          "4": "performance_list",
+          "5": "resolution_list"
+        },
+        "MumuSetting": {
+          "1": "list_vm_index",
+          "2": "type",
+          "3": "set_or_get",
+          "4": "map_key_value",
+          "5": "get_setting_range",
+          "6": "setting_range"
+        },
+        "MumuControl": {
+          "1": "list_vm_index",
+          "2": "type"
+        },
+        "MumuNotifySimple": {
+          "1": "vm_index",
+          "2": "type",
+          "3": "error_code"
+        },
+        "MumuNotifyProcess": {
+          "1": "vm_index",
+          "2": "type",
+          "3": "progress"
+        },
+        "MumuOperate": {
+          "1": "player_list",
+          "2": "control",
+          "3": "setting",
+          "4": "setting_range",
+          "5": "notify_process",
+          "6": "notify_result"
+        },
+        "CaptureParams": {
+          "1": "fps",
+          "2": "video_quality",
+          "3": "cursor_capture",
+          "4": "choose_resolution_type",
+          "5": "local_resolution",
+          "6": "choose_resolution",
+          "7": "chroma_format",
+          "8": "max_custom_bitrate",
+          "9": "enable_hdr",
+          "10": "auto_frame_quality",
+          "11": "fpsCount"
+        },
+        "DecoderCap": {
+          "1": "fps",
+          "2": "codec_type",
+          "3": "resolution_width",
+          "4": "resolution_height",
+          "5": "chroma_format"
+        },
+        "VirtualDisplayMode": {
+          "1": "width",
+          "2": "height",
+          "3": "VSync"
+        },
+        "VirtualDisplayInitResolution": {
+          "1": "width",
+          "2": "height"
+        },
+        "ConnectOptions": {
+          "1": "capture_type",
+          "2": "type_value",
+          "3": "capture_params",
+          "4": "decoder_cap_list",
+          "5": "force_virtual_display",
+          "6": "virtual_display_modes",
+          "7": "virtual_display_init_resolution",
+          "8": "client_type",
+          "9": "device_id",
+          "10": "control_connect_type",
+          "11": "feature_flag",
+          "12": "client_version",
+          "13": "entitlement_data",
+          "14": "current_server_time"
+        },
+        "EncoderCap": {
+          "1": "capture_mode",
+          "2": "fps",
+          "3": "corec_type",
+          "4": "resolution_width",
+          "5": "resolution_height"
+        },
+        "CodecNegotiation": {
+          "1": "encoder_cap_list"
+        },
+        "ActionKeyToggle": {
+          "1": "key_type",
+          "2": "toggle"
+        },
+        "SimpleAction": {
+          "1": "action",
+          "2": "args",
+          "3": "key_toggle",
+          "4": "feature_flag",
+          "5": "value"
+        },
+        "LaunchApp": {
+          "1": "dapp_id",
+          "2": "name",
+          "3": "target_path",
+          "4": "args",
+          "5": "app_key"
+        },
+        "ShowApp": {
+          "1": "dapp_id",
+          "2": "name",
+          "3": "target_path",
+          "4": "args"
+        },
+        "WinRect": {
+          "1": "left",
+          "2": "top",
+          "3": "width",
+          "4": "height",
+          "5": "pixel_width",
+          "6": "pixel_height"
+        },
+        "DpiScale": {
+          "1": "current_dpi",
+          "2": "recommended_dpi",
+          "3": "dpis"
+        },
+        "Screen": {
+          "1": "id",
+          "2": "fps",
+          "3": "resolutions",
+          "4": "current_resolution",
+          "5": "screen_type",
+          "6": "init_resolution",
+          "7": "is_primary_screen",
+          "8": "dpr",
+          "9": "dpi_scale",
+          "10": "display_name",
+          "11": "resolution_type",
+          "12": "video_track_index",
+          "13": "builtin_screen_type"
+        },
+        "ScreenSources": {
+          "1": "screens",
+          "2": "current_screen_id"
+        },
+        "CaptureChange": {
+          "1": "capture_type",
+          "2": "type_value",
+          "3": "desc"
+        },
+        "ReportError": {
+          "1": "action",
+          "2": "error_code",
+          "3": "error_msg",
+          "4": "type_value"
+        },
+        "ReportQosStats": {
+          "1": "encoder_type",
+          "2": "capture_type",
+          "3": "probe_bps",
+          "4": "video_quality",
+          "5": "fast_bitrate",
+          "6": "general_bitrate",
+          "7": "hd_bitrate",
+          "8": "bluray_bitrate"
+        },
+        "ClipboardChange": {
+          "1": "content_id",
+          "2": "content",
+          "3": "to_be_continued"
+        },
+        "ActiveWindowChange": {
+          "1": "win_info"
+        },
+        "CaptureConfig": {
+          "1": "client",
+          "2": "fps",
+          "3": "frame_quality",
+          "4": "cursor_capture",
+          "5": "screen_id",
+          "6": "resolution_width",
+          "7": "resolution_height",
+          "8": "config_flag"
+        },
+        "CaptureConfigResponse": {
+          "1": "request_seq",
+          "2": "config_flag",
+          "3": "err_code",
+          "4": "error_message"
+        },
+        "RomMessage": {
+          "1": "name",
+          "2": "value",
+          "3": "index",
+          "4": "byte_value"
+        },
+        "SendToRom": {
+          "1": "input_type",
+          "2": "input_msg",
+          "3": "index"
+        },
+        "GeneralMetric": {
+          "1": "support_touch",
+          "2": "system_sound_support",
+          "3": "win_os_ver"
+        },
+        "SettingMetric": {
+          "1": "keep_mute",
+          "2": "mute_permanent",
+          "3": "auto_lock",
+          "4": "private_screen",
+          "5": "file_transfer_save_location",
+          "6": "virtual_mouse_switch",
+          "7": "private_screen_type",
+          "8": "capture_permission_state",
+          "9": "operation_permission_state",
+          "10": "control_allowed_state"
+        },
+        "SystemMetrics": {
+          "1": "metrics",
+          "2": "response",
+          "3": "general",
+          "4": "setting"
+        },
+        "LaunchCloudPcApp": {
+          "1": "dapp_id",
+          "2": "cpc_app_id",
+          "3": "name",
+          "4": "target_path",
+          "5": "args"
+        },
+        "RemoteDownloadPath": {
+          "1": "download_path"
+        },
+        "CaptureSettingSync": {
+          "1": "fps",
+          "2": "frame_quality",
+          "3": "chroma_format",
+          "4": "max_custom_bitrate",
+          "5": "resolution_width",
+          "6": "resolution_height",
+          "7": "resolution_type",
+          "8": "dpi_scale",
+          "9": "resolution_pixel_width",
+          "10": "resolution_pixel_height",
+          "11": "screen_orientation"
+        },
+        "TerminalSessionChanged": {},
+        "Message": {
+          "1": "seq",
+          "2": "timestamp",
+          "3": "simple_action",
+          "4": "launch_app",
+          "5": "show_app",
+          "6": "mumu_operate",
+          "7": "screens",
+          "8": "capture_change",
+          "9": "capture_config",
+          "10": "rom_message",
+          "11": "send_to_rom",
+          "12": "report_error",
+          "13": "system_metrics",
+          "14": "report_qos_stats",
+          "15": "system_state_change",
+          "16": "query_system_state",
+          "17": "clipboard_change",
+          "18": "codec_negotiation",
+          "19": "capture_config_response",
+          "20": "input_event",
+          "21": "rpc_request",
+          "22": "rpc_response",
+          "23": "active_window_change",
+          "24": "launch_cloud_pc_app",
+          "25": "capture_setting_sync",
+          "26": "remote_download_path",
+          "27": "port_mapping_frame",
+          "28": "terminal_session_changed"
+        },
+        "FileRename": {
+          "1": "path",
+          "2": "new_name"
+        },
+        "FileDirCreate": {
+          "1": "path"
+        },
+        "FileRemoveFile": {
+          "1": "path"
+        },
+        "FileOperationResult": {
+          "1": "file_error",
+          "2": "err_msg",
+          "3": "path"
+        },
+        "FileExist": {
+          "1": "path",
+          "2": "names"
+        },
+        "FileExistResult": {
+          "1": "name",
+          "2": "has_same",
+          "3": "has_transfering"
+        },
+        "FileExistResponse": {
+          "1": "path",
+          "2": "results"
+        },
+        "FileEntry": {
+          "1": "entry_type",
+          "2": "name",
+          "3": "size",
+          "4": "modified_time",
+          "5": "full_path",
+          "6": "icon_type"
+        },
+        "TaskId": {
+          "1": "task_id",
+          "2": "file_index"
+        },
+        "ReadDir": {
+          "1": "id",
+          "2": "path"
+        },
+        "DirectoryData": {
+          "1": "entries"
+        },
+        "FileDirectory": {
+          "1": "id",
+          "2": "path",
+          "3": "entries",
+          "4": "file_error",
+          "5": "dir_data"
+        },
+        "FileRemoveDir": {
+          "1": "id",
+          "2": "path",
+          "3": "recursive"
+        },
+        "FileTransferResult": {
+          "1": "id",
+          "2": "file_error",
+          "3": "err_msg"
+        },
+        "FileTransferComplete": {
+          "1": "id",
+          "2": "error"
+        },
+        "FileTransferAsk": {
+          "1": "id",
+          "2": "last_modified",
+          "3": "file_size"
+        },
+        "FileTransferConfirm": {
+          "1": "id",
+          "2": "skip",
+          "3": "err",
+          "4": "resume_point"
+        },
+        "FileTransferBlock": {
+          "1": "id",
+          "2": "block_id",
+          "3": "data"
+        },
+        "FileTransferBlockConfirm": {
+          "1": "id",
+          "2": "block_id",
+          "3": "err",
+          "4": "block_len"
+        },
+        "FileInfo": {
+          "1": "rel_path",
+          "2": "size",
+          "3": "modified_time"
+        },
+        "FileList": {
+          "1": "files"
+        },
+        "DirectorySizeRead": {
+          "1": "id",
+          "2": "size"
+        },
+        "FileTransferSendRequest": {
+          "1": "id",
+          "2": "path",
+          "3": "list_data"
+        },
+        "FileTransferSendResponse": {
+          "1": "id",
+          "2": "err",
+          "3": "files",
+          "4": "folder_name",
+          "5": "list_data"
+        },
+        "ClearSendTemp": {
+          "1": "task_unique_id"
+        },
+        "FileTransferReceiveRequest": {
+          "1": "id",
+          "2": "path",
+          "3": "files",
+          "4": "file_op_strategy",
+          "5": "folder_name",
+          "6": "list_data",
+          "7": "task_unique_id"
+        },
+        "FileTransferReceiveResponse": {
+          "1": "id",
+          "2": "files",
+          "3": "err"
+        },
+        "FileTransferFtpRequest": {
+          "1": "receive_request",
+          "2": "send_request",
+          "3": "file_ask",
+          "4": "file_block",
+          "5": "rename",
+          "6": "dir_create",
+          "7": "remove_file",
+          "8": "remove_dir",
+          "9": "complete",
+          "10": "read_dir",
+          "11": "file_exist",
+          "12": "clear_send_temp",
+          "13": "dir_size_read"
+        },
+        "FileTransferFtpResponse": {
+          "1": "receive_response",
+          "2": "send_response",
+          "3": "file_confirm",
+          "4": "block_confirm",
+          "5": "operation_result",
+          "6": "result",
+          "7": "file_directory",
+          "8": "file_exist_response"
+        },
+        "CaptureSettingRequest": {
+          "1": "fps",
+          "2": "frame_quality",
+          "3": "cursor_capture",
+          "4": "screen_id",
+          "5": "resolution_width",
+          "6": "resolution_height",
+          "7": "chorma_format",
+          "8": "max_custom_bitrate",
+          "9": "dpi_scale",
+          "10": "resolution_type",
+          "11": "enable_hdr",
+          "12": "auto_frame_quality",
+          "13": "codec_type",
+          "14": "max_scale_width",
+          "15": "max_scale_height",
+          "16": "resolution_pixel_width",
+          "17": "resolution_pixel_height",
+          "18": "fpsCount"
+        },
+        "FpsSettingRequest": {
+          "1": "fps"
+        },
+        "VideoQualitySettingReqeust": {
+          "1": "frame_quality"
+        },
+        "CursorSettingReqeust": {
+          "1": "cursor_capture"
+        },
+        "ResolutionSettingRequest": {
+          "1": "resolution_width",
+          "2": "resolution_height"
+        },
+        "Error": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "error_detail"
+        },
+        "UserEntitlementSyncRequest": {
+          "1": "entitlement_data",
+          "2": "current_server_time"
+        },
+        "UserEntitlementSyncResponse": {
+          "1": "error_code"
+        },
+        "CaptureSettingResponse": {
+          "1": "errors"
+        },
+        "PrivateScreenSettingRequest": {
+          "1": "enable",
+          "2": "privacy_type",
+          "3": "setting_source"
+        },
+        "PrivateScreenSettingResponse": {
+          "1": "error_code",
+          "2": "req_privacy_type",
+          "3": "cur_privacy_type"
+        },
+        "VirtualMouseSwitchRequest": {
+          "1": "enable"
+        },
+        "VirtualMouseSwitchResponse": {
+          "1": "error_code"
+        },
+        "CreateVirtualDisplayRequest": {
+          "1": "local_resolution",
+          "2": "virtual_display_count"
+        },
+        "CreateVirtualDisplayResponse": {
+          "1": "error_code"
+        },
+        "RemoveVirtualDisplayRequest": {
+          "1": "screen_id"
+        },
+        "RemoveVirtualDisplayResponse": {
+          "1": "error_code"
+        },
+        "QuitSuperScreenRequest": {},
+        "QuitSuperScreenResponse": {
+          "1": "error_code"
+        },
+        "SendVideoTrackRequest": {
+          "1": "video_track_index"
+        },
+        "SendVideoTrackResponse": {
+          "1": "error_code"
+        },
+        "QueryPluginSettingRequest": {
+          "1": "plugin_id"
+        },
+        "QueryPluginSettingResponse": {
+          "1": "error_code",
+          "2": "enable",
+          "3": "plugin_id"
+        },
+        "UpdatePluginSettingRequest": {
+          "1": "plugin_id",
+          "2": "enable"
+        },
+        "UpdatePluginSettingResponse": {
+          "1": "error_code",
+          "2": "plugin_package_size",
+          "3": "plugin_id",
+          "4": "enable"
+        },
+        "StartDownloadAndInstallPluginRequest": {
+          "1": "plugin_id"
+        },
+        "StartDownloadAndInstallPluginResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "PluginEnableNotificationRequest": {
+          "1": "plugin_id"
+        },
+        "PluginEnableNotificationResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "PluginNotificationRequest": {
+          "1": "plugin_id",
+          "2": "notification_type"
+        },
+        "PluginNotificationResponse": {
+          "1": "error_code",
+          "2": "plugin_id"
+        },
+        "VirtualAudioDriverPolicyRequest": {
+          "1": "policy"
+        },
+        "VirtualAudioDriverPolicyResponse": {
+          "1": "error_code"
+        },
+        "SendFlipScreenRequest": {
+          "1": "screen_orientation"
+        },
+        "SendFlipScreenResponse": {
+          "1": "error_code"
+        },
+        "QuickLaunchScanRequest": {},
+        "QuickLaunchAppItem": {
+          "1": "app_key",
+          "2": "name",
+          "3": "icon_url",
+          "4": "target_path",
+          "5": "app_id"
+        },
+        "QuickLaunchScanResponse": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "apps"
+        },
+        "QuickLaunchAppIconRequest": {
+          "1": "app_key"
+        },
+        "QuickLaunchAppIconResponse": {
+          "1": "error_code",
+          "2": "error_message",
+          "3": "app_key",
+          "4": "byte_value"
+        },
+        "UpdateScreenSaverRequest": {},
+        "UpdateScreenSaverResponse": {
+          "1": "error_code"
+        },
+        "EnterSuperScreenFpsNotSupport": {
+          "1": "fps_count"
+        },
+        "EnterSuperScreenRequest": {
+          "1": "reason",
+          "2": "resolution",
+          "3": "dpi_scale",
+          "4": "enter_fps"
+        },
+        "EnterSuperScreenResponse": {
+          "1": "error_code"
+        },
+        "CheckEnvReq": {},
+        "CheckEnvResp": {
+          "1": "code",
+          "2": "message"
+        },
+        "RenameSessionReq": {
+          "1": "session_id",
+          "2": "name"
+        },
+        "RenameSessionResp": {
+          "1": "session_id",
+          "2": "code",
+          "3": "message"
+        },
+        "RequestHeader": {
+          "1": "request_id"
+        },
+        "ResponseHeader": {
+          "1": "request_id"
+        },
+        "RpcRequest": {
+          "1": "request_header",
+          "2": "capture_setting",
+          "3": "fps_setting",
+          "4": "video_quality_setting",
+          "5": "cursor_setting",
+          "6": "resolution_setting",
+          "7": "private_screen_setting",
+          "8": "file_transfer_ftp_request",
+          "9": "clip_request",
+          "10": "text_change_request",
+          "11": "mouse_switch_request",
+          "12": "create_virtual_display_req",
+          "13": "remove_virtual_display_req",
+          "14": "quit_super_screen",
+          "15": "send_video_track_req",
+          "16": "query_plugin_setting_req",
+          "17": "update_plugin_setting_req",
+          "18": "start_download_and_install_plugin_req",
+          "19": "plugin_enable_notification_req",
+          "20": "plugin_notification_req",
+          "21": "virtual_audio_driver_policy_req",
+          "22": "flip_screen_req",
+          "23": "quick_launch_scan_req",
+          "24": "quick_launch_app_icon_req",
+          "25": "update_screen_saver_req",
+          "26": "enter_super_screen_req",
+          "27": "draw_req",
+          "28": "terminal_check_env_req",
+          "29": "terminal_rename_session_req",
+          "30": "user_entitlement_sync_req"
+        },
+        "RpcResponse": {
+          "1": "response_header",
+          "2": "capture_setting",
+          "3": "private_screen_setting",
+          "4": "file_transfer_ftp_response",
+          "5": "clip_response",
+          "6": "text_change_response",
+          "7": "mouse_switch_response",
+          "8": "create_virtual_display_rsp",
+          "9": "remove_virtual_display_rsp",
+          "10": "quit_super_screen",
+          "11": "send_video_track_rsp",
+          "12": "query_plugin_setting_rsp",
+          "13": "update_plugin_setting_rsp",
+          "14": "start_download_and_install_plugin_rsp",
+          "15": "plugin_enable_notification_rsp",
+          "16": "plugin_notification_rsp",
+          "17": "virtual_audio_driver_policy_rsp",
+          "18": "flip_screen_rsp",
+          "19": "quick_launch_scan_rsp",
+          "20": "quick_launch_app_icon_rsp",
+          "21": "update_screen_saver_rsp",
+          "22": "enter_super_screen_rep",
+          "23": "draw_resp",
+          "24": "terminal_check_env_resp",
+          "26": "terminal_rename_session_resp",
+          "27": "user_entitlement_sync_rsp"
+        }
+      },
+      "enums": {
+        "FPS": {
+          "0": "FPS_UNKNOWN",
+          "1": "FPS_30",
+          "2": "FPS_60",
+          "3": "FPS_90",
+          "4": "FPS_144"
+        },
+        "ClientType": {
+          "0": "Client_UNSPECIFIED",
+          "1": "Client_IOS",
+          "2": "Client_ANDROID",
+          "3": "Client_WINDOWS",
+          "4": "Client_MAC",
+          "5": "Client_LINUX"
+        },
+        "VideoQuality": {
+          "0": "VideoQuality_UNKNOWN",
+          "1": "VideoQuality_Fast",
+          "2": "VideoQuality_General",
+          "3": "VideoQuality_HD",
+          "4": "VideoQuality_Bluray",
+          "5": "VideoQuality_Auto",
+          "6": "VideoQuality_Custom"
+        },
+        "CodecType": {
+          "0": "CodecType_UNKNOWN",
+          "1": "CodecType_H264",
+          "2": "CodecType_H265"
+        },
+        "CaptureMode": {
+          "0": "CaptureMode_UNKNOWN",
+          "1": "CaptureMode_DESKTOP",
+          "2": "CaptureMode_WINDOW",
+          "3": "CaptureMode_MUMU",
+          "4": "CaptureMode_HOOK",
+          "5": "CaptureMode_GLOBAL"
+        },
+        "ScreenType": {
+          "0": "ScreenType_Physics",
+          "1": "ScreenType_Virtual",
+          "2": "ScreenType_Super"
+        },
+        "ChooseResolutionType": {
+          "0": "ChooseType_UNKNOWN",
+          "1": "ChooseType_DEFAULT",
+          "2": "ChooseType_FOLLOW_LOCAL",
+          "3": "ChooseType_FOLLOW_REMOTE",
+          "4": "ChooseType_RESOLUTION"
+        },
+        "ChromaFormat": {
+          "0": "ChromaFormat_UNKNOWN",
+          "1": "ChromaFormat_420",
+          "2": "ChromaFormat_422",
+          "3": "ChromaFormat_444",
+          "4": "ChromaFormat_400"
+        },
+        "ControlConnectType": {
+          "0": "ControlConnectType_UNKNOWN",
+          "1": "ControlConnectType_Normal",
+          "2": "ControlConnectType_Assistance"
+        },
+        "FileType": {
+          "0": "FT_Dir",
+          "2": "FT_DirLink",
+          "3": "FT_DirDrive",
+          "4": "FT_File",
+          "5": "FT_FileLink"
+        },
+        "FileOperationStrategy": {
+          "0": "FOS_UNSPECIFIED",
+          "1": "FOS_OVERRIDE",
+          "2": "FOS_DUPLICATE",
+          "3": "FOS_SKIP",
+          "4": "FOS_RESUME"
+        },
+        "FileTransferError": {
+          "0": "FT_UNSPECIFIED",
+          "1": "FT_SUCCEEDED",
+          "2": "FT_UNEXPECTED_ERROR",
+          "3": "FT_PROTOCOL_ERROR",
+          "4": "FT_PERMISSION_DENIED",
+          "5": "FT_OUT_OF_DISK_SPACE",
+          "6": "FT_IO_ERROR",
+          "7": "FT_CANCELED",
+          "8": "FT_NOT_LOGGED_IN",
+          "9": "FT_FILE_NOT_FOUND",
+          "10": "FT_PAUSED",
+          "11": "FT_FILE_NOT_RESUMABLE",
+          "12": "FT_PERMISSION_AUTHORIZATION_PENDING"
+        },
+        "ClipboardError": {
+          "0": "CB_UNSPECIFIED",
+          "1": "CB_SUCCEEDED",
+          "2": "CB_FAILED"
+        },
+        "PrivateScreenType": {
+          "0": "PS_UNSPECIFIED",
+          "1": "PS_NOT_SET",
+          "2": "PS_NORMAL_PRIVACY",
+          "3": "PS_ENHANCED_PRIVACY"
+        },
+        "PermissionAuthState": {
+          "0": "PERMISSION_STATE_UNKOWN",
+          "1": "PERMISSION_STATE_REJECT",
+          "2": "PERMISSION_STATE_ALLOW"
+        },
+        "BuiltinScreenType": {
+          "0": "BS_UNKOWN",
+          "1": "BS_BUILTIN",
+          "2": "BS_NOT_BUILTIN"
+        },
+        "SystemSoundSupport": {
+          "0": "SS_UNKOWN",
+          "1": "SS_NONSUPPORT",
+          "2": "SS_SUPPORT"
+        },
+        "ScreenOrientation": {
+          "0": "SO_UNSPECIFIED",
+          "1": "SO_LANDSCAPE",
+          "2": "SO_PORTRAIT"
+        },
+        "FF_CaptureSetting": {
+          "0": "FF_CAPTURE_SETTING_UNKNOWN",
+          "1": "FF_CAPTURE_SETTING_INIT_VERION",
+          "2": "FF_CAPTURE_SETTING_AUTO_CREATE_VIRTUAL_DISPLAY",
+          "3": "FF_CAPTURE_SETTING_CHROMA_SAMPLING",
+          "4": "FF_CAPTURE_SETTING_CUSTOM_BITRATE",
+          "5": "FF_CAPTURE_SETTING_DPI_SCALE",
+          "6": "FF_CAPTURE_SETTING_HDR"
+        },
+        "FF_SimpleAction": {
+          "0": "FF_SIMPLE_ACTION_UNKNOWN",
+          "1": "FF_SIMPLE_ACTION_MUTING",
+          "2": "FF_SIMPLE_ACTION_AUTO_LOCK",
+          "3": "FF_SIMPLE_ACTION_STOP_STREAMING"
+        },
+        "FF_SystemMetrics": {
+          "0": "FF_SYSTEM_METRICS_UNKNOWN",
+          "1": "FF_SYSTEM_METRICS_SETTING",
+          "2": "FF_SYSTEM_METRICS_SETTING_AUTO_LOCK",
+          "3": "FF_SYSTEM_METRICS_SETTING_PRIVATE_SCREEN"
+        },
+        "FF_PrivateScreenSetting": {
+          "0": "FF_PRIVATE_SCREEN_SETTING_UNKNOWN",
+          "1": "FF_PRIVATE_SCREEN_SETTING_INIT_VERION",
+          "2": "FF_PRIVATE_SCREEN_ENHANCED_PRIVACY"
+        },
+        "FF_UpdateAcquire": {
+          "0": "FF_UPDATE_ACQUIRE_UNKNOWN",
+          "1": "FF_UPDATE_ACQUIRE_INIT_VERION"
+        },
+        "FF_FileTransfer_FTP": {
+          "0": "FF_FILE_TRANSFER_FTP_UNKNOWN",
+          "1": "FF_FILE_TRANSFER_FTP_INIT_VERION",
+          "2": "FF_FILE_TRANSFER_FTP_LIST_COMPRESS"
+        },
+        "FF_FileTransfer_FTP2": {
+          "0": "FF_FILE_TRANSFER_FTP2_UNKNOWN",
+          "1": "FF_FILE_TRANSFER_FTP2_RESUMABLE",
+          "2": "FF_FILE_TRANSFER_FTP2_SPEEDY"
+        },
+        "FF_Clipboard": {
+          "0": "FF_CLIPBOARD_UNKNOWN",
+          "1": "FF_CLIPBOARD_INIT_VERION",
+          "2": "FF_CLIPBOARD_SUPPORT_FILE",
+          "3": "FF_CLIPBOARD_SUPPORT_TEXT_CHANGE"
+        },
+        "FF_Qos_Stat": {
+          "0": "FF_QOS_STAT_UNKNOWN",
+          "1": "FF_QOS_STAT_INIT_VERION"
+        },
+        "MuMu_Control": {
+          "0": "FF_MUMU_CONTROL_UNKNOWN",
+          "1": "FF_MUMU_CONTROL_INIT_VERION"
+        },
+        "Virtual_Mouse_Device": {
+          "0": "FF_VIRTUAL_MOUSE_DEVICE_UNKNOWN",
+          "1": "FF_VIRTUAL_MOUSE_DEVICE_INIT_VERION"
+        },
+        "TouchEvent.TouchEventType": {
+          "0": "TOUCH_POINT_UNDEFINED",
+          "1": "TOUCH_POINT_START",
+          "2": "TOUCH_POINT_MOVE",
+          "3": "TOUCH_POINT_END",
+          "4": "TOUCH_POINT_CANCEL"
+        },
+        "PortMappingFrame.FrameType": {
+          "0": "SYN",
+          "1": "FIN",
+          "2": "DATA",
+          "3": "SYN_ACK",
+          "4": "DATA_ACK"
+        },
+        "DrawClearRequest.ClearType": {
+          "0": "CLEAR_TYPE_UNKNOWN",
+          "1": "CLEAR_TYPE_ALL",
+          "2": "CLEAR_TYPE_BY_ID"
+        },
+        "QuerySystemState.StateId": {
+          "0": "SS_ID_NONE",
+          "1": "SS_ID_SECURE_DESKTOP_STATE"
+        },
+        "MumuInfo.enumRunStatus": {
+          "0": "kMumuRunStatusNotRun",
+          "1": "kMumuRunStatusProcessStart",
+          "2": "kMumuRunStatusCompleteCommunication",
+          "3": "kMumuRunStatusAndroidComplete",
+          "4": "kMumuRunStatusClosing",
+          "5": "kMumuRunStatusLaunchFailed"
+        },
+        "MumuSetting.enumType": {
+          "0": "kMumuSettingLocal",
+          "1": "kMumuSettingGlobal"
+        },
+        "MumuControl.enumType": {
+          "0": "kMumuControlLaunch",
+          "1": "kMumuControlShutdown",
+          "2": "kMumuControlRestart",
+          "3": "kMumuControlDelete",
+          "4": "kMumuControlCreate",
+          "5": "kMumuControlCopy"
+        },
+        "enumMumuNotifyType": {
+          "0": "kMumuNotifyLaunch",
+          "1": "kMumuNotifyShutdown",
+          "2": "kMumuNotifyRestart",
+          "3": "kMumuNotifyDelete",
+          "4": "kMumuNotifyCreate",
+          "5": "kMumuNotifyCopy",
+          "6": "kMumuNotifyPlayerCrash",
+          "7": "kMumuNotifyPlayerHeadlessCrash"
+        },
+        "enumMumuErrorCode": {
+          "0": "kMumuErrorCodeSuccess",
+          "1": "kMumuErrorCodeFailed"
+        },
+        "ConnectOptions.Type": {
+          "0": "CT_UNKNOWN",
+          "1": "CT_DESKTOP",
+          "2": "CT_WINDOW",
+          "3": "CT_MUMU",
+          "4": "CT_HOOK",
+          "5": "CT_FILETRANSFER",
+          "6": "CT_SECOND_SCREEN",
+          "7": "CT_QUICKLAUNCH",
+          "8": "CT_TERMINAL",
+          "9": "CT_PORTMAPPING"
+        },
+        "ActionKeyToggle.KeyType": {
+          "0": "UNKNOWN",
+          "1": "CAPS_LOCK",
+          "2": "NUM_LOCK",
+          "3": "SCROLL_LOCK"
+        },
+        "ActionKeyToggle.Toggle": {
+          "0": "TOGGLE",
+          "1": "OFF",
+          "2": "ON"
+        },
+        "SimpleAction.ActionType": {
+          "0": "ACTION_TYPE_ECHO_REQUEST",
+          "1": "ACTION_TYPE_ECHO_RESPONSE",
+          "2": "ACTION_TYPE_SHOW_DESKTOP",
+          "3": "ACTION_TYPE_SHOW_WINDOWS",
+          "4": "ACTION_TYPE_CAPTURE_DESKTOP",
+          "5": "ACTION_TYPE_CAPTURE_WINDOW",
+          "6": "ACTION_TYPE_CAPTURE_MUMU",
+          "7": "ACTION_TYPE_STOP_CAPTURE",
+          "8": "ACTION_TYPE_RESTART_CAPTURE",
+          "9": "ACTION_TYPE_REBOOT_SYSTEM",
+          "10": "ACTION_TYPE_LOCK_SYSTEM",
+          "11": "ACTION_TYPE_KEY_TOGGLE",
+          "12": "ACTION_TYPE_SHUTDOWN_SYSTEM",
+          "13": "ACTION_TYPE_SHOW_TASKMGR",
+          "14": "ACTION_TYPE_MUTE_SYSTEM",
+          "15": "ACTION_TYPE_AUTO_UNLOCK_SYSTEM",
+          "16": "ACTION_TYPE_MUTE_RESTORE",
+          "17": "ACTION_TYPE_MUTE_PERMANENT",
+          "18": "ACTION_TYPE_MUTE_TEMPORARY",
+          "19": "ACTION_TYPE_SET_AUTO_LOCK",
+          "20": "ACTION_TYPE_STOP_ACQUIRE_UPDATE",
+          "21": "ACTION_TYPE_QUIT_CAPTURE",
+          "22": "ACTION_TYPE_ACQUIRE_SYSTEM_INFO",
+          "23": "ACTION_TYPE_MICROPHONE_OPENED",
+          "24": "ACTION_TYPE_MICROPHONE_CLOSED",
+          "25": "ACTION_TYPE_SPEAKER_OPENED",
+          "26": "ACTION_TYPE_SPEAKER_CLOSED",
+          "27": "ACTION_TYPE_NEED_RESTART_USERAPP"
+        },
+        "CaptureChange.Type": {
+          "0": "CT_DESKTOP",
+          "1": "CT_WINDOW",
+          "2": "CT_MUMU",
+          "3": "CT_HOOK",
+          "99": "CT_NONE"
+        },
+        "ReportError.Action": {
+          "0": "RE_ACTION_CAPTURE_DESKTOP",
+          "1": "RE_ACTION_CAPTURE_WINDOW",
+          "2": "RE_ACTION_CAPTURE_MUMU",
+          "3": "RE_ACTION_CAPTURE_HOOK"
+        },
+        "ClipboardChange.Type": {
+          "0": "UNKNOWN",
+          "1": "TEXT"
+        },
+        "CaptureConfig.FPSValue": {
+          "0": "FPS_30",
+          "1": "FPS_60",
+          "2": "FPS_90",
+          "3": "FPS_144"
+        },
+        "CaptureConfig.FrameQuality": {
+          "0": "QUALITY_Unknown",
+          "1": "QUALITY_Fast",
+          "2": "QUALITY_General",
+          "3": "QUALITY_HD",
+          "4": "QUALITY_Bluray",
+          "5": "QUALITY_Auto"
+        },
+        "CaptureConfig.ClientType": {
+          "0": "Client_IOS",
+          "1": "Client_MAC",
+          "2": "Client_ANDROID",
+          "3": "Client_WINDOWS",
+          "5": "Client_LINUX"
+        },
+        "SendToRom.MessageType": {
+          "0": "RomMsg_VINPUT",
+          "1": "RomMsg_Text",
+          "2": "RomMsg_Snapshot",
+          "3": "RomMsg_TabManage",
+          "4": "RomMsg_Rotation",
+          "5": "RomMsg_Volume"
+        },
+        "SystemMetrics.Metric": {
+          "0": "METRIC_MUMU",
+          "1": "METRIC_GENERAL",
+          "2": "METRIC_SETTING"
+        },
+        "EnterSuperScreenRequest.EnterReason": {
+          "0": "REASON_UNKNOWN",
+          "1": "REASON_MANUAL",
+          "2": "REASON_FPS_NOT_SUPPORT"
+        }
+      }
+    }
+  }
+}

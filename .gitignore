@@ -1,0 +1,60 @@
+# extracts / patched images / targets / large samples
+scratch/*
+!scratch/README.md
+samples/*
+!samples/README.md
+
+# local runtime tools / caches
+tools/
+.venv/
+
+# IDA / Ghidra / PE / mobile binaries & captures
+*.ipa
+*.dylib
+*.exe
+*.dll
+*.sys
+*.msi
+*.pdb
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.gpd
+*.rep
+*.xlog
+*.slog
+*.mmap3
+*.pcap
+*.pcapng
+
+# python / test / lint / editor
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.playwright-mcp/
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# signing / credentials / local env
+*.private.md
+*.p12
+*.pfx
+*.cer
+*.crt
+*.mobileprovision
+*.keystore
+*.pem
+*.key
+id_rsa
+id_ed25519
+.env
+.env.*

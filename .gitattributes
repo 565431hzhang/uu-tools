@@ -1,0 +1,23 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.vbs text eol=crlf
+
+*.ipa binary
+*.apk binary
+*.app binary
+*.zip binary
+*.pcap binary
+*.pcapng binary
+*.dmp binary
+*.dylib binary
+*.so binary
+*.dll binary
+*.exe binary
+*.sys binary
+*.i64 binary
+*.idb binary
+*.p12 binary
+*.pfx binary
+*.mobileprovision binary
