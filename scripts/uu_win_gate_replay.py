@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+from collections.abc import Iterable
 from pathlib import Path
 import struct
 import sys
@@ -298,6 +299,18 @@ def inspect_pe_target(
     return 0, updated, lines
 
 
+def resolve_win_dir(win_dir: Path, target_names: Iterable[str] | None = None) -> Path:
+    """Resolve binary folder across flat install dir, NSIS `$_38_`, or `bin/` subdirectory."""
+    names = tuple(target_names) if target_names is not None else ("GameViewer.exe", "GameViewerServer.exe")
+    if any((win_dir / name).is_file() for name in names):
+        return win_dir
+    for sub_name in ("$_38_", "bin"):
+        candidate = win_dir / sub_name
+        if candidate.is_dir() and any((candidate / name).is_file() for name in names):
+            return candidate
+    return win_dir
+
+
 def inspect_all_targets(
     win_dir: Path,
     cfg: dict[str, Any],
@@ -306,11 +319,12 @@ def inspect_all_targets(
 ) -> tuple[int, dict[str, Any], list[str]]:
     """Inspect every target PE under `win_dir`, returning (status, updated_cfg, lines)."""
     validate_win_sites_config(cfg)
+    resolved_dir = resolve_win_dir(win_dir, cfg["targets"].keys())
     updated_cfg = copy.deepcopy(cfg)
     all_lines: list[str] = []
     worst = 0
     for exe_name, tcfg in cfg["targets"].items():
-        pe_path = win_dir / exe_name
+        pe_path = resolved_dir / exe_name
         if not pe_path.is_file():
             all_lines.append(f"CHANGED  missing PE file: {pe_path}")
             return 2, updated_cfg, all_lines

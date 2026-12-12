@@ -77,7 +77,7 @@ python -B scripts/uu_artifact_inspector.py --help
 
 ### 4. 使用自备本地样本进行对比与实验验证
 
-将你本地合法持有并已脱壳（`cryptid=0`）的基线 `.ipa` 或解包后的 Windows 目录放入 `samples/` / `scratch/` 后，可对照 [`samples/README.md`](samples/README.md) 核验 SHA-256 并运行验证流水线（详细说明见 [`docs/METHOD.md`](docs/METHOD.md) 与 [`docs/UPDATE-REPLAY.md`](docs/UPDATE-REPLAY.md)）：
+将你本地合法持有并已脱壳（`cryptid=0`）的基线 `.ipa` 放入 `samples/`，或使用 7-Zip 解包 Windows 安装包（`7z x samples/uuyc_4.50.0.exe -oscratch/win_extract`；亦可直接把 `--win-dir` 指向本机已安装的 UU 远程目录，脚本会自动识别平铺、`$_38_` 或 `bin` 子目录）。对照 [`samples/README.md`](samples/README.md) 核验 SHA-256 后运行（详细说明见 [`docs/METHOD.md`](docs/METHOD.md) 与 [`docs/UPDATE-REPLAY.md`](docs/UPDATE-REPLAY.md)）：
 
 ```bash
 # iOS 位点核验 -> 写入隔离实验包 (仅写 scratch/) -> 回验
@@ -88,6 +88,11 @@ python -B scripts/uu_gate_replay.py --ipa scratch/ios_test/UU_4.50.1_gates_sidel
 # Windows 保签名 Frida 脚本导出与跨版本增量审计
 python -B scripts/uu_win_gate_replay.py --win-dir scratch/win_extract --emit-frida scratch/win_test/frida_win_gates.js
 python -B scripts/uu_update_replay.py audit --baseline notes/baseline_v450_anchors.json
+
+# Windows 运行时加载（需先 pip install frida-tools；用管理员权限终端分别附加到运行中的进程，避免破坏磁盘 "mipc" 签名）
+frida -n GameViewer.exe -l scratch/win_test/frida_win_gates.js
+# 若本机同时作为被控电脑并需放开「PC -> 手机」下载限速，另开管理员终端附加服务端进程：
+frida -n GameViewerServer.exe -l scratch/win_test/frida_win_gates.js
 ```
 
 ### 5. 运行代码检查与自动化测试

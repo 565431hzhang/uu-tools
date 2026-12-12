@@ -25,9 +25,9 @@ WIN_TEST_DIR = ROOT / "scratch" / "win_test"
 
 def _require_win_extract() -> Path:
     if not (WIN_EXTRACT_DIR / "GameViewer.exe").is_file() or not (WIN_EXTRACT_DIR / "GameViewerServer.exe").is_file():
-        if os.environ.get("UU_REQUIRE_SAMPLES"):
-            pytest.fail(f"missing extracted Windows PEs under {WIN_EXTRACT_DIR}")
-        pytest.skip("local extracted Windows PEs not present")
+        if os.environ.get("CI"):
+            pytest.skip("extracted Windows PEs missing in CI")
+        pytest.fail(f"missing extracted Windows PEs under {WIN_EXTRACT_DIR}")
     return WIN_EXTRACT_DIR
 
 
@@ -115,3 +115,31 @@ def test_win_lab_patch_roundtrip_and_frida_hooks(tmp_path: Path) -> None:
 
     # Keep tmp clean on Windows
     shutil.rmtree(patched_dir, ignore_errors=True)
+
+
+def test_resolve_win_dir_layout_variants(tmp_path: Path) -> None:
+    targets = ("GameViewer.exe", "GameViewerServer.exe")
+
+    flat_dir = tmp_path / "flat"
+    flat_dir.mkdir()
+    (flat_dir / "GameViewer.exe").write_bytes(b"MZ")
+    assert win_replay.resolve_win_dir(flat_dir, targets) == flat_dir
+
+    nsis_dir = tmp_path / "nsis"
+    (nsis_dir / "$_38_").mkdir(parents=True)
+    (nsis_dir / "$_38_" / "GameViewer.exe").write_bytes(b"MZ")
+    assert win_replay.resolve_win_dir(nsis_dir, targets) == nsis_dir / "$_38_"
+
+    bin_dir = tmp_path / "installed"
+    (bin_dir / "bin").mkdir(parents=True)
+    (bin_dir / "bin" / "GameViewerServer.exe").write_bytes(b"MZ")
+    assert win_replay.resolve_win_dir(bin_dir, targets) == bin_dir / "bin"
+
+    empty_dir = tmp_path / "missing"
+    empty_dir.mkdir()
+    assert win_replay.resolve_win_dir(empty_dir, targets) == empty_dir
+
+    if WIN_EXTRACT_DIR.is_dir() and (WIN_EXTRACT_DIR / "GameViewer.exe").is_file():
+        cfg = json.loads(WIN_SITES_PATH.read_text(encoding="utf-8"))
+        status, _upd, lines = win_replay.inspect_all_targets(ROOT / "scratch" / "win_extract", cfg)
+        assert status == 0, "\n".join(lines)

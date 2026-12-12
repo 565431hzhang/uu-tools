@@ -79,7 +79,8 @@ def main(argv: list[str] | None = None) -> int:
     frida_out = ensure_safe_lab_dir(args.frida_out) if args.frida_out is not None else out_dir / "frida_win_gates.js"
 
     cfg = json.loads(args.sites.read_text(encoding="utf-8-sig"))
-    status, _updated, lines = replay.inspect_all_targets(args.win_dir, cfg)
+    win_dir = replay.resolve_win_dir(args.win_dir, cfg["targets"].keys())
+    status, _updated, lines = replay.inspect_all_targets(win_dir, cfg)
     if status != 0:
         for ln in lines:
             print(ln)
@@ -88,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     for exe_name, tcfg in cfg["targets"].items():
-        src = args.win_dir / exe_name
+        src = win_dir / exe_name
         patched_bytes, logs = patch_pe_target(src.read_bytes(), exe_name, tcfg)
         for ln in logs:
             print(ln)

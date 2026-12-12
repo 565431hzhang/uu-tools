@@ -43,8 +43,12 @@ python -B scripts/patch_ios_gates.py --ipa samples/UU_4.50.1_decrypted.ipa --cle
 # 3. iOS：确定性回验 11/11 位点已就位
 python -B scripts/uu_gate_replay.py --ipa scratch/ios_test/UU_4.50.1_gates_sideload.ipa --verify-patched
 
-# 4. Windows 对照端（5 处 x86_64 位点）：导出不破坏磁盘 Authenticode 签名的 Frida 运行时观测/实验脚本
+# 4. Windows 对照端（5 处 x86_64 位点；--win-dir 支持 7-Zip 解包目录 `scratch/win_extract` 或本机已安装目录，自动探测 `$_38_`/`bin`）：
 python -B scripts/uu_win_gate_replay.py --win-dir scratch/win_extract --emit-frida scratch/win_test/frida_win_gates.js
+
+# 5. 在管理员终端用 Frida 附加到运行中的 Windows 进程（保留磁盘 `"mipc"` WinVerifyTrust 签名）
+frida -n GameViewer.exe -l scratch/win_test/frida_win_gates.js
+frida -n GameViewerServer.exe -l scratch/win_test/frida_win_gates.js
 ```
 
 输出产物默认位于 `scratch/ios_test/` 与 `scratch/win_test/`；自持设备重签与可选 `FridaGadget` 注入由 `scripts/prepare_ios_test_ipa.py` 完成。

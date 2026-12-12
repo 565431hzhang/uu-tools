@@ -60,12 +60,17 @@ python -B scripts/uu_artifact_inspector.py --help
 
 ### 3. Verify Binary Anchors with User-Supplied Samples
 
-Place your own decrypted (`cryptid=0`) baseline `.ipa` or unpacked Windows directory under `samples/` / `scratch/` (verify hashes against [`samples/README.md`](samples/README.md)):
+Place your own decrypted (`cryptid=0`) baseline `.ipa` under `samples/`, or extract the Windows NSIS installer with 7-Zip (`7z x samples/uuyc_4.50.0.exe -oscratch/win_extract`; `--win-dir` also accepts your installed UU Remote directory directly and auto-detects `$_38_` / `bin/` layouts). Verify hashes against [`samples/README.md`](samples/README.md):
 
 ```bash
 python -B scripts/uu_gate_replay.py --ipa samples/UU_4.50.1_decrypted.ipa
 python -B scripts/uu_win_gate_replay.py --win-dir scratch/win_extract --emit-frida scratch/win_test/frida_win_gates.js
 python -B scripts/uu_update_replay.py audit --baseline notes/baseline_v450_anchors.json
+
+# Windows runtime attachment (requires frida-tools in an elevated prompt so disk Authenticode signatures stay intact for "mipc"):
+frida -n GameViewer.exe -l scratch/win_test/frida_win_gates.js
+# Also attach to the controlled host process to lift PC -> mobile download throttling:
+frida -n GameViewerServer.exe -l scratch/win_test/frida_win_gates.js
 ```
 
 ### 4. Lint & Tests
