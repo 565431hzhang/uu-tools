@@ -1,6 +1,8 @@
 # UU Tools — UU 远程（iOS & Windows）协议逆向、离线取证与信任边界研究工具箱
 
-[English Overview](README.en.md) · [安全边界与免责声明](SECURITY.md) · [MIT License](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)](LICENSE) [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-18181b)](https://linux.do/)
+
+[English Overview](README.en.md) · [安全边界与免责声明](SECURITY.md) · [MIT License](LICENSE) · [LINUX DO 社区](https://linux.do/)
 
 **UU Tools** 是一套围绕 **UU 远程**（对照基线：iOS `v4.50.1` Build `213` / Windows `v4.50.0.6652`）构建的跨平台静态逆向工程、网络协议互操作解析、离线日志取证与双端权限信任边界验证工具集。
 
@@ -158,3 +160,9 @@ uu-tools/
 - [`22_windows_pc_controller_and_host_gates.md`](notes/22_windows_pc_controller_and_host_gates.md) — Windows 主控与被控共用 `client_core/entitlement` 5 处位点与签名管道边界
 
 </details>
+
+---
+
+## 五、社区与致谢
+
+本项目认可并分享于 [LINUX DO](https://linux.do/) 技术社区，欢迎在社区或通过 GitHub Issues 交流协议互操作分析、Wireshark 抓包与离线排障经验。

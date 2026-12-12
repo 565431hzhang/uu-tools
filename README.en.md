@@ -1,6 +1,8 @@
 # UU Tools — Cross-Platform UU Remote Protocol Dissector, Artifact Inspector & Trust-Boundary Toolkit
 
-[中文文档](README.md) · [Security Policy](SECURITY.md) · [MIT License](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)](LICENSE) [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-18181b)](https://linux.do/)
+
+[中文文档](README.md) · [Security Policy](SECURITY.md) · [MIT License](LICENSE) · [LINUX DO Community](https://linux.do/)
 
 **UU Tools** is a cross-platform static reverse-engineering, protocol interoperability, offline forensics, and client/host trust-boundary research toolkit for **UU Remote** (reference baselines: iOS `v4.50.1` Build `213` and Windows `v4.50.0.6652`).
 
