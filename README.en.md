@@ -1,18 +1,23 @@
-# UU Tools — Cross-Platform UU Remote Protocol Dissector, Artifact Inspector & Trust-Boundary Toolkit
+# UU Tools — Cross-Platform UU Remote Protocol Dissector, Log Inspector & Client Research Toolkit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)](LICENSE) [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-18181b)](https://linux.do/)
 
 [中文文档](README.md) · [Security Policy](SECURITY.md) · [MIT License](LICENSE) · [LINUX DO Community](https://linux.do/)
 
-**UU Tools** is a cross-platform static reverse-engineering, protocol interoperability, offline forensics, and client/host trust-boundary research toolkit for **UU Remote** (reference baselines: iOS `v4.50.1` Build `213` and Windows `v4.50.0.6652`).
+**In plain English:** **UU Tools** opens up the "black box" of **UU Remote** (NetEase GameViewer remote desktop, reference baselines: iOS `v4.50.1` Build `213` and Windows `v4.50.0.6652`):
+
+1. **Packet Translator (Wireshark & CLI)**: Decodes UU Remote's 7 proprietary protocols and 249 internal message types so packet captures show readable commands (video/FPS settings, input events, file transfers, remote terminal) instead of raw hex bytes.
+2. **Encrypted Log Reader**: Offline Python tool to unpack local encrypted/compressed troubleshooting logs on your own devices (iOS `.xlog` and Windows `.slog`) and verify driver/API signatures.
+3. **Client vs. Cloud Boundary Map**: Documents what is checked locally on the app, on the controlled PC, or in the cloud—explaining real-world quirks like why iOS lacks `4:4:4` true color (no `4:4:4` Metal shader exists in the iOS build), why split-tunnel VPNs on iOS cellular trigger error `900006` (missing `IP_BOUND_IF`), and why modifying Windows `.exe` files on disk breaks local pipe signature checks (requiring in-memory Frida hooks for lab testing).
+4. **Auto-Alignment Across App Updates**: Matches instruction patterns rather than hardcoded addresses so minor official updates can be re-aligned automatically.
 
 > **Scope & Disclaimer**
-> - **No vendor binaries or secrets**: This repository contains **no** official `.ipa` / `.exe` installers, extracted binaries, signing certificates, or private/symmetric signing keys (blocked via [`.gitignore`](.gitignore)).
+> - **No vendor binaries or secrets**: This repository contains **no** official `.ipa` / `.exe` installers, extracted binaries, signing certificates, private/symmetric keys, or modified builds (blocked via [`.gitignore`](.gitignore)).
 > - **Offline & authorized lab use only**: All scripts, schemas (`notes/gv_pb.proto`), Wireshark Lua dissectors, and documentation are strictly for offline research, self-owned packet analysis, and authorized lab testing (see [`SECURITY.md`](SECURITY.md)).
 
 ---
 
-## Core Capabilities
+## Technical Capabilities
 
 1. **7-Protocol Wire Codec & Wireshark Lua Dissector**
    - Zero-`protoc` runtime `DescriptorPool` encoder/decoder CLI ([`scripts/uu_wire_codec.py`](scripts/uu_wire_codec.py)) and Wireshark plugin ([`scripts/uu_remote_dissector.lua`](scripts/uu_remote_dissector.lua)).
