@@ -12,12 +12,13 @@ concurrency:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
-  EXPECTED_SOURCE_SHA256: d1927058b286d656aa4c447549cf4afb8c7b454b1d2caaa3b872c464aac1a1f8
-  IPA_FILENAME: UU_4.50.1_gates_sideload.ipa
+  EXPECTED_SOURCE_SHA256: c2d72708e985f4a185ec7a021f33a945ff0da3a5778cd428792600511606d30f
+  IPA_FILENAME: UU_4.52.0_gates_sideload.ipa
+  SITES_CONFIG: scripts/sites_4520.json
 
 jobs:
   build-ipa:
-    name: Repack and verify UU 4.50.1
+    name: Repack and verify UU 4.52.0
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -39,8 +40,8 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/uu-ipa"
           mkdir -p "$work/input" "$work/dist"
-          src="$work/input/UU_4.50.1_decrypted.ipa"
-          committed="samples/UU_4.50.1_decrypted.ipa"
+          src="$work/input/UU_4.52.0_decrypted.ipa"
+          committed="samples/UU_4.52.0_decrypted.ipa"
 
           if [[ -f "$committed" ]]; then
             echo "Using baseline IPA from the checked-out repository."
@@ -57,7 +58,7 @@ jobs:
               "${auth_args[@]}" --output "$src" "$SOURCE_IPA_URL"
             echo "Download finished."
           else
-            echo "::error title=Missing baseline IPA::Place UU_4.50.1_decrypted.ipa at samples/ in this checkout, or add an Actions secret named SOURCE_IPA_URL pointing to the HTTPS download URL."
+            echo "::error title=Missing baseline IPA::Place UU_4.52.0_decrypted.ipa at samples/ in this checkout, or add an Actions secret named SOURCE_IPA_URL pointing to the HTTPS download URL."
             exit 1
           fi
 
@@ -72,6 +73,7 @@ jobs:
           work="$RUNNER_TEMP/uu-ipa"
           python -B scripts/patch_ios_gates.py \
             --ipa "$SOURCE_IPA" \
+            --sites "$SITES_CONFIG" \
             --clean-sideload \
             --out "$work/dist/$IPA_FILENAME" \
             --patched-bin "$work/nrd-ios-client.gates" \
@@ -84,7 +86,7 @@ jobs:
           work="$RUNNER_TEMP/uu-ipa"
           dist="$work/dist"
           ipa="$dist/$IPA_FILENAME"
-          python -B scripts/uu_gate_replay.py --ipa "$ipa" --verify-patched | tee "$dist/verification.txt"
+          python -B scripts/uu_gate_replay.py --ipa "$ipa" --sites "$SITES_CONFIG" --verify-patched | tee "$dist/verification.txt"
           (cd "$dist" && sha256sum "$IPA_FILENAME" > SHA256SUMS.txt)
           out_sha="$(cut -d ' ' -f 1 "$dist/SHA256SUMS.txt")"
           {
@@ -109,7 +111,7 @@ jobs:
       - name: Upload IPA and verification files
         uses: actions/upload-artifact@v4
         with:
-          name: uu-4.50.1-gates-sideload-${{ github.run_number }}-${{ github.run_attempt }}
+          name: uu-4.52.0-gates-sideload-${{ github.run_number }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/uu-ipa/dist/
           if-no-files-found: error
           retention-days: 7

@@ -1,76 +1,56 @@
-# 在 GitHub 免费 Runner 上构建修补版 IPA
+# 在 GitHub 免费 Runner 上构建 UU 4.52.0 修补版 IPA
 
-本目录新增了一个手动触发的 GitHub Actions 工作流：
-[`.github/workflows/build-ipa.yml`](../.github/workflows/build-ipa.yml)。
+本目录新增了以下构建资产：
 
-它在 GitHub 托管的标准 `ubuntu-latest` runner 上调用仓库现有的
-`scripts/patch_ios_gates.py` 与 `scripts/uu_gate_replay.py`，产出修补后的未签名 IPA。
-`ubuntu-latest` 对公开仓库免费；GitHub Free 私有仓库每月含 2,000 分钟额度，标准 Linux runner 按 1 倍计费。
-脚本只用 Python 标准库，Linux runner 即可完成重打包，不需要 macOS 或 Xcode。
+- [`.github/workflows/build-ipa.yml`](../.github/workflows/build-ipa.yml)：手动触发的 GitHub Actions 工作流。
+- [`scripts/sites_4520.json`](../scripts/sites_4520.json)：从上游 4.50.1 配置移植并逐位点核验的 4.52.0 配置。
+- [4.52.0 移植与验证记录](IOS_4.52.0_PORT.md)：位点迁移、指令核对和本地构建结果。
 
-## 先了解输入与产物
+上游原始 `scripts/sites.json`、`patch_ios_gates.py` 和 `uu_gate_replay.py` 保持原样；构建时通过
+`--sites scripts/sites_4520.json` 选择新版本配置。工作流在 GitHub 托管的标准
+`ubuntu-latest` runner 上运行，公开仓库免费；GitHub Free 私有仓库每月含 2,000 分钟额度，
+标准 Linux runner 按 1 倍计费。脚本只依赖 Python 标准库，重打包 IPA 不需要 macOS 或 Xcode。
 
-- 上游仓库不包含 iOS 源码，也不包含可执行的原版或脱壳 IPA。它只包含研究笔记和
-  二进制修补/重打包脚本，因此“构建”是把**你自行提供的已脱壳基线 IPA**重打包。
-- 基线文件名为 `UU_4.50.1_decrypted.ipa`，大小 47,053,307 字节，SHA-256 固定为
-  `d1927058b286d656aa4c447549cf4afb8c7b454b1d2caaa3b872c464aac1a1f8`。
-  工作流会在修补前强制验证此哈希，版本或内容不符时立即失败。
-- 产物的 SHA-256 由 runner 写入 `SHA256SUMS.txt`，并单独保存在 `BUILD-INFO.txt`。
-- 产物是**未签名 IPA**。它可用于重签名工作流；直接安装到普通 iPhone 前仍需你自己的
-  Apple 签名证书、描述文件和对应设备。GitHub 托管 runner 不附带个人 Apple 签名身份。
-- 工作流只读取仓库令牌（`contents: read`），不上传 Release、不修改仓库，也不把
-  签名凭据写入日志。Artifact 保留 7 天。
+## 输入与产物
+
+- 基线是 **4.52.0（Build 215）已脱壳 IPA**：
+  - 归档内 `Payload/nrd-ios-client.app/Info.plist` 的 `CFBundleIdentifier` 为 `com.netease.uuremote`，
+    `CFBundleShortVersionString` 为 `4.52.0`。
+  - 主程序及 `NGPush`、`NGUFoundation`、`PurchaseKit`、`StreamerCore` 的 `cryptid` 均为 `0`。
+  - 基线大小 `47,416,268` 字节，SHA-256 固定为
+    `c2d72708e985f4a185ec7a021f33a945ff0da3a5778cd428792600511606d30f`。
+- 工作流在修补前强制校验上述 SHA-256；不匹配立即失败。
+- 输出文件名 `UU_4.52.0_gates_sideload.ipa`，并附带 `SHA256SUMS.txt`、
+  `verification.txt`、`gate-patch.txt`、`BUILD-INFO.txt`。
+- 输出是**未签名 IPA**。装到普通 iPhone 前仍需使用你自己的 Apple 签名证书、描述文件和对应设备。
+- 工作流只有 `contents: read` 权限，Artifact 保留 7 天。
 
 ## 使用步骤
 
-1. 在 GitHub 上 Fork `HarryPD168/uu-tools`，或使用自己的私有副本。
-2. 把工作流文件放入默认分支的 `.github/workflows/build-ipa.yml` 并提交。
-   若已取得本交付目录，其中的整个仓库副本已经包含该文件，可直接推送。
-3. 选择一种方式提供基线 IPA：
-   - **仓库本地文件**：把文件放到 `samples/UU_4.50.1_decrypted.ipa`。仓库的
-     `.gitignore` 默认忽略 `*.ipa`，需要强制添加；建议只在自己的私有仓库这样做。
-   - **HTTPS Secret URL（推荐）**：在仓库 `Settings → Secrets and variables → Actions`
-     新建 Repository secret `SOURCE_IPA_URL`，值是可下载基线文件的 HTTPS 地址。
-     若下载端点需要 Bearer 鉴权，再添加 `SOURCE_IPA_BEARER`。私有 GitHub Release
-     资产、预签名对象存储链接等均可作为来源。工作流优先使用仓库内文件，其次使用此 URL。
-4. 打开仓库 `Actions → Build patched IPA (GitHub-hosted runner) → Run workflow`，
-     选择包含工作流的默认分支并运行。工作流只含 `workflow_dispatch`，不会在普通推送时自动跑。
-5. 运行完成后，在该次运行页面底部下载 `uu-4.50.1-gates-sideload-<run>-<attempt>`
-     Artifact，解压后取其中的 IPA。
+1. 将本仓库作为私有仓库或 Fork 放到自己的 GitHub 账户，确保默认分支包含工作流和
+   `scripts/sites_4520.json`。
+2. 提供脱壳基线，二选一：
+   - 放到仓库 `samples/UU_4.52.0_decrypted.ipa`。`.gitignore` 忽略 `*.ipa`，只在自己的私有仓库中
+     强制跟踪该文件。
+   - 在仓库 Actions Secrets 中添加 `SOURCE_IPA_URL`，值为基线文件的 HTTPS 下载地址；如端点需要
+     Bearer 鉴权，再添加 `SOURCE_IPA_BEARER`。
+3. 打开 `Actions → Build patched IPA (GitHub-hosted runner) → Run workflow`，在默认分支手动运行。
+4. 下载 `uu-4.52.0-gates-sideload-<run>-<attempt>` Artifact，解压取 IPA。
 
-命令行触发与下载示例（把 `OWNER/REPO` 换成自己的仓库）：
+命令行示例（把 `OWNER/REPO` 换成含基线的私有仓库或 Fork）：
 
 ```bash
 gh workflow run build-ipa.yml --repo OWNER/REPO --ref main
 gh run list --repo OWNER/REPO --workflow build-ipa.yml --limit 1
 gh run watch RUN_ID --repo OWNER/REPO --exit-status
 gh run download RUN_ID --repo OWNER/REPO \
-  --pattern 'uu-4.50.1-gates-sideload-*' -D dist
+  --pattern 'uu-4.52.0-gates-sideload-*' -D dist
 ```
 
-## 产物内容
+## 验证边界
 
-解压 Artifact 后得到：
-
-| 文件 | 用途 |
-| --- | --- |
-| `UU_4.50.1_gates_sideload.ipa` | 未签名修补版 IPA |
-| `SHA256SUMS.txt` | IPA 的 SHA-256 |
-| `verification.txt` | 逐位点回验结果，应包含 `PATCH VERIFIED` |
-| `gate-patch.txt` | 每个补丁位点的 VA、文件偏移和替换前后字节 |
-| `BUILD-INFO.txt` | 提交、运行编号、输入/输出哈希、构建时间 |
-
-## 工作流行为
-
-1. `actions/checkout@v4` 取源码，`actions/setup-python@v5` 安装 Python 3.12。
-2. 从 `samples/` 复制文件，或通过 `SOURCE_IPA_URL` 下载到 `$RUNNER_TEMP`。
-3. 强制核验输入 SHA-256。
-4. 运行 `patch_ios_gates.py --clean-sideload`，输出到 `$RUNNER_TEMP/uu-ipa/dist`。
-5. 对输出 IPA 运行 `uu_gate_replay.py --verify-patched`；非零退出会终止工作流。
-6. 生成校验和、构建信息、步骤摘要，并用 `actions/upload-artifact@v4` 上传。
-
-## 本机验证范围
-
-- 工作流 YAML 可解析，所有内嵌 Bash 脚本均通过 `bash -n` 语法检查。
-- 上游与修补/回验相关的无样本回归测试在本机通过；依赖本地 4.50.1 样本的用例按上游设计跳过。
-- 本机没有基线 IPA，且 GitHub CLI 未登录，所以这里没有产生真实的云端运行记录或成品 IPA。
+- 本地使用实际 4.52.0 基线成功生成修补包，回验输出 `PATCH VERIFIED (11/11 writable sites patched, trampolines intact)`。
+- 逐字节比较确认主程序只有 11 个预期区域共 115 字节发生变化，其余字节完全一致。
+- Capstone 反汇编确认所有修补后的 ARM64 指令和分支目标正常。
+- 上述是**静态与离线重打包验证**；未在越狱或自签真机上验证登录、会员权限展示和远控功能行为。
+  服务端强制权益、Apple 签名及 4:4:4 渲染硬件边界不在这些客户端位点的覆盖范围内。
