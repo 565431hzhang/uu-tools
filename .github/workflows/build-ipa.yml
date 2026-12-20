@@ -1,0 +1,115 @@
+name: Build patched IPA (GitHub-hosted runner)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  EXPECTED_SOURCE_SHA256: d1927058b286d656aa4c447549cf4afb8c7b454b1d2caaa3b872c464aac1a1f8
+  IPA_FILENAME: UU_4.50.1_gates_sideload.ipa
+
+jobs:
+  build-ipa:
+    name: Repack and verify UU 4.50.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Acquire and authenticate baseline IPA
+        shell: bash
+        env:
+          SOURCE_IPA_URL: ${{ secrets.SOURCE_IPA_URL }}
+          SOURCE_IPA_BEARER: ${{ secrets.SOURCE_IPA_BEARER }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/uu-ipa"
+          mkdir -p "$work/input" "$work/dist"
+          src="$work/input/UU_4.50.1_decrypted.ipa"
+          committed="samples/UU_4.50.1_decrypted.ipa"
+
+          if [[ -f "$committed" ]]; then
+            echo "Using baseline IPA from the checked-out repository."
+            cp "$committed" "$src"
+          elif [[ -n "$SOURCE_IPA_URL" ]]; then
+            echo "Downloading baseline IPA from the configured secret URL."
+            auth_args=()
+            if [[ -n "$SOURCE_IPA_BEARER" ]]; then
+              auth_args=(-H "Authorization: Bearer $SOURCE_IPA_BEARER")
+            fi
+            curl --fail --location --silent --show-error \
+              --proto '=https' --proto-redir '=https' \
+              --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 300 \
+              "${auth_args[@]}" --output "$src" "$SOURCE_IPA_URL"
+            echo "Download finished."
+          else
+            echo "::error title=Missing baseline IPA::Place UU_4.50.1_decrypted.ipa at samples/ in this checkout, or add an Actions secret named SOURCE_IPA_URL pointing to the HTTPS download URL."
+            exit 1
+          fi
+
+          echo "Checking the pinned SHA-256 of the decrypted baseline IPA."
+          printf '%s  %s\n' "$EXPECTED_SOURCE_SHA256" "$src" | sha256sum -c -
+          echo "SOURCE_IPA=$src" >> "$GITHUB_ENV"
+
+      - name: Patch gates and repack IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/uu-ipa"
+          python -B scripts/patch_ios_gates.py \
+            --ipa "$SOURCE_IPA" \
+            --clean-sideload \
+            --out "$work/dist/$IPA_FILENAME" \
+            --patched-bin "$work/nrd-ios-client.gates" \
+            --note "$work/gate-patch.txt"
+
+      - name: Verify every patched site and write checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/uu-ipa"
+          dist="$work/dist"
+          ipa="$dist/$IPA_FILENAME"
+          python -B scripts/uu_gate_replay.py --ipa "$ipa" --verify-patched | tee "$dist/verification.txt"
+          (cd "$dist" && sha256sum "$IPA_FILENAME" > SHA256SUMS.txt)
+          out_sha="$(cut -d ' ' -f 1 "$dist/SHA256SUMS.txt")"
+          {
+            echo "artifact=$IPA_FILENAME"
+            echo "sha256=$out_sha"
+            echo "source_sha256=$EXPECTED_SOURCE_SHA256"
+            echo "signed=false"
+            echo "commit=${GITHUB_SHA}"
+            echo "ref=${GITHUB_REF}"
+            echo "run_id=${GITHUB_RUN_ID}"
+            echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
+            echo "runner_image=${ImageOS:-unknown}"
+            echo "workflow=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "built_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > "$dist/BUILD-INFO.txt"
+          cp "$work/gate-patch.txt" "$dist/gate-patch.txt"
+          echo "### IPA build verified" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Artifact: \`$IPA_FILENAME\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SHA-256: \`$out_sha\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Signature: unsigned (re-sign with your own Apple credentials before installing on a stock iPhone)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload IPA and verification files
+        uses: actions/upload-artifact@v4
+        with:
+          name: uu-4.50.1-gates-sideload-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/uu-ipa/dist/
+          if-no-files-found: error
+          retention-days: 7
