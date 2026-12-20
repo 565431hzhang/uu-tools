@@ -36,6 +36,7 @@ jobs:
         env:
           SOURCE_IPA_URL: ${{ secrets.SOURCE_IPA_URL }}
           SOURCE_IPA_BEARER: ${{ secrets.SOURCE_IPA_BEARER }}
+          GITHUB_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/uu-ipa"
@@ -49,13 +50,19 @@ jobs:
           elif [[ -n "$SOURCE_IPA_URL" ]]; then
             echo "Downloading baseline IPA from the configured secret URL."
             auth_args=()
+            accept_args=()
             if [[ -n "$SOURCE_IPA_BEARER" ]]; then
               auth_args=(-H "Authorization: Bearer $SOURCE_IPA_BEARER")
+            elif [[ "$SOURCE_IPA_URL" == https://api.github.com/* || "$SOURCE_IPA_URL" == https://github.com/* ]]; then
+              auth_args=(-H "Authorization: Bearer $GITHUB_READ_TOKEN")
+            fi
+            if [[ "$SOURCE_IPA_URL" == https://api.github.com/* ]]; then
+              accept_args=(-H "Accept: application/octet-stream")
             fi
             curl --fail --location --silent --show-error \
               --proto '=https' --proto-redir '=https' \
               --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 300 \
-              "${auth_args[@]}" --output "$src" "$SOURCE_IPA_URL"
+              "${auth_args[@]}" "${accept_args[@]}" --output "$src" "$SOURCE_IPA_URL"
             echo "Download finished."
           else
             echo "::error title=Missing baseline IPA::Place UU_4.52.0_decrypted.ipa at samples/ in this checkout, or add an Actions secret named SOURCE_IPA_URL pointing to the HTTPS download URL."

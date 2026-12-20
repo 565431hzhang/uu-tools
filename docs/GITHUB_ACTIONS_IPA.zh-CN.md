@@ -33,7 +33,9 @@
    - 放到仓库 `samples/UU_4.52.0_decrypted.ipa`。`.gitignore` 忽略 `*.ipa`，只在自己的私有仓库中
      强制跟踪该文件。
    - 在仓库 Actions Secrets 中添加 `SOURCE_IPA_URL`，值为基线文件的 HTTPS 下载地址；如端点需要
-     Bearer 鉴权，再添加 `SOURCE_IPA_BEARER`。
+     Bearer 鉴权，再添加 `SOURCE_IPA_BEARER`。若 URL 是**同一仓库**的私有 Release 资产 API 地址
+     （`https://api.github.com/repos/OWNER/REPO/releases/assets/ASSET_ID`），工作流会自动使用本次运行的
+     只读 `github.token` 和 `Accept: application/octet-stream`，不需要把个人令牌另存为 Secret。
 3. 打开 `Actions → Build patched IPA (GitHub-hosted runner) → Run workflow`，在默认分支手动运行。
 4. 下载 `uu-4.52.0-gates-sideload-<run>-<attempt>` Artifact，解压取 IPA。
 
@@ -52,5 +54,10 @@ gh run download RUN_ID --repo OWNER/REPO \
 - 本地使用实际 4.52.0 基线成功生成修补包，回验输出 `PATCH VERIFIED (11/11 writable sites patched, trampolines intact)`。
 - 逐字节比较确认主程序只有 11 个预期区域共 115 字节发生变化，其余字节完全一致。
 - Capstone 反汇编确认所有修补后的 ARM64 指令和分支目标正常。
+- 已在 GitHub 标准 `ubuntu-latest`（运行镜像 `ubuntu26`）完成一次实际云端构建：运行
+  [`50580422974`](https://github.com/565431hzhang/uu-tools-4520-build/actions/runs/50580422974) 全部步骤成功。
+  Artifact 下载后经独立检查：ZIP CRC 通过，主程序与本地修补结果逐字节一致，11/11 位点正确，
+  仅有预期主程序区域和 4 个清理成员发生变化。云端 IPA 为 `47,406,640` 字节，SHA-256
+  `059211684bd98ee5867fb810ad03c278cb5119b9c23c7d388ed833ddfa80f88b`。
 - 上述是**静态与离线重打包验证**；未在越狱或自签真机上验证登录、会员权限展示和远控功能行为。
   服务端强制权益、Apple 签名及 4:4:4 渲染硬件边界不在这些客户端位点的覆盖范围内。

@@ -105,5 +105,20 @@ python -B scripts/uu_gate_replay.py \
   `9e876737b79d2d8e0b6288625471a00a518fa384be5f5ce8ae9e880eaad8d622`。不同 Python/zlib 环境产生的
   IPA 压缩字节与哈希可能不同，以每次运行附带的 `SHA256SUMS.txt` 为准。
 
+## GitHub 云端构建结果
+
+- 工作流：[Build patched IPA (GitHub-hosted runner) #50580422974](https://github.com/565431hzhang/uu-tools-4520-build/actions/runs/50580422974)
+- 提交：`154dd1ffa496f53e69d50abf96ca4cdbf897c2a0`
+- Runner：GitHub 托管 `ubuntu-latest`，运行镜像 `ubuntu26`，Python 3.12
+- 结果：全部步骤 `success`，7 个构建步骤均通过
+- Artifact：`uu-4.52.0-gates-sideload-1-1`，下载归档 SHA-256
+  `714864ae7f2fd618a995639b5c8c6e48ac587ed992e1974f62f1b6dc82816045`，与 Actions API 返回摘要一致
+- 解压后的云端 IPA：`47,406,640` 字节，SHA-256
+  `059211684bd98ee5867fb810ad03c278cb5119b9c23c7d388ed833ddfa80f88b`
+- 对下载产物独立复核：ZIP CRC 正常；主程序 SHA-256
+  `bf678154f361359d41ccddab79b6ad17bfbac3d451c452f37235b004f229df40`，与本地修补出的主程序逐字节一致；
+  仅主程序被修改，4 个归档成员（未链接的 `StreamerCore.framework` 与 `iTunesArtwork`）被清理。
+- 云端脚本输出 `PATCH VERIFIED (11/11 writable sites patched, trampolines intact).`
+
 验证范围限于静态特征匹配、控制流解码、重打包与回验。服务端权益、Apple 代码签名、真机安装与
 各项功能表现需要另行测试。
